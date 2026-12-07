@@ -261,3 +261,16 @@ html:has(.rd) { background: #0A0A0C; scroll-behavior: smooth; }
 .rd-fb.is-sent .rd-fb-done { opacity: 1; transform: none; }
 .rd-fb-done p { margin: 0; font-size: 18px; font-weight: 600; }
 @media (prefers-reduced-motion: reduce) { .rd-fb, .rd-fb::backdrop, .rd-fb * { animation: none !important; transition: none !important; } }
+
+/* Legal page: calm long-form text */
+.rd-legal { max-width: 760px; padding-bottom: clamp(88px, 12vw, 140px); color: var(--muted); line-height: 1.7; font-size: 17px; }
+.rd-legal h1 { font-size: clamp(40px, 5vw, 60px); color: var(--text); margin: 12px 0 20px; }
+.rd-legal h2 { font-size: 24px; color: var(--text); margin: 44px 0 12px; }
+.rd-legal p { margin: 0 0 14px; }
+.rd-legal a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--accent); }
+.rd-legal .legal-section + .legal-section { margin-top: 96px; padding-top: 64px; border-top: 1px solid var(--line); }
+.rd-legal .legal-facts { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 10px 24px; margin: 24px 0 0; }
+.rd-legal .legal-facts dt { color: var(--faint); font-size: 14px; padding-top: 3px; }
+.rd-legal .legal-facts dd { margin: 0; color: var(--text); }
+.rd-legal .legal-updated { margin-top: 40px; font-size: 14px; color: var(--faint); }
+@media (max-width: 640px) { .rd-legal .legal-facts { grid-template-columns: minmax(0, 1fr); } .rd-legal .legal-facts dd { margin-bottom: 10px; } }

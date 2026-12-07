@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import "../projects/[slug]/project-page.css";
-import "./legal-page.css";
+import { Shell } from "@/components/redesign/shell";
+import { TLink } from "@/components/redesign/transition";
 
 // Imprint (§ 25 MedienG, small website) and privacy notice (GDPR Art. 13), also for /compass (Curriculum Compass)
 // /vorleser (download page + the app's anonymous weekly count, vorleser/zaehler.py), /surebet (odds study project) and
 // /playlist-transfer (Apple Music → Spotify, repo playlist-transfer: Spotify login, session only in server memory).
 // Keep this in sync with what the site really does: visit counter (components/visit-counter.tsx, GoatCounter on the
-// home server), access logs (Caddy, masked IPs), chat (apps/api, Cloudflare Workers AI) and sessionStorage (Vorleser toast).
+// home server), access logs (Caddy, masked IPs), chat (apps/api, Cloudflare Workers AI) and localStorage (feedback rate limit).
 export const metadata: Metadata = {
   title: "Imprint & Privacy – Simon Schnetzer",
   description: "Imprint and privacy notice for simon.schnetzer.at.",
@@ -20,14 +19,11 @@ const lastUpdated = "7 December 2026";
 
 export default function LegalPage() {
   return (
-    <main className="project-page legal-page">
-      <nav className="project-page-nav" aria-label="Breadcrumb">
-        <Link href="/">← Simon Schnetzer</Link>
-      </nav>
-
-      <article className="project-page-card surface">
+    <Shell>
+      <TLink href="/" className="rd-back">← Home</TLink>
+      <article className="rd-legal">
         <section id="imprint" className="legal-section">
-          <p className="section-kicker">Impressum</p>
+          <p className="rd-kicker">Impressum</p>
           <h1>Imprint</h1>
           <p>
             Information according to § 25 of the Austrian Media Act (MedienG).
@@ -45,7 +41,7 @@ export default function LegalPage() {
         </section>
 
         <section id="privacy" className="legal-section">
-          <p className="section-kicker">Datenschutz</p>
+          <p className="rd-kicker">Datenschutz</p>
           <h1>Privacy</h1>
           <p>
             This website collects as little as possible. It sets no cookies, uses no advertising or tracking services and
@@ -100,9 +96,8 @@ export default function LegalPage() {
 
           <h2>Stored in your browser</h2>
           <p>
-            The site remembers in your browser&apos;s session storage whether you have already closed the notice about
-            the Vorleser project. To prevent floods of messages, the times of your last reports (at most three per hour)
-            are kept in local storage; nothing else. None of this is sent anywhere.
+            To prevent floods of messages, the times of your last reports (at most three per hour) are kept in your
+            browser&apos;s local storage; nothing else. This is not sent anywhere.
           </p>
 
           <h2>Curriculum Compass</h2>
@@ -210,6 +205,6 @@ export default function LegalPage() {
           <p className="legal-updated">Last updated: {lastUpdated}</p>
         </section>
       </article>
-    </main>
+    </Shell>
   );
 }
