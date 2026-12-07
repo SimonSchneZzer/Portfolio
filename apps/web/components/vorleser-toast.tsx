@@ -14,7 +14,7 @@ const storageKey = "new-projects-toast-seen";
 type Phase = "hidden" | "visible" | "leaving";
 
 /**
- * Introduces the newest projects (Vorleser and Surebet) once per browser session.
+ * Introduces the newest projects (Vorleser and Playlist Transfer) once per browser session.
  * Stays 7 seconds; hovering, touching or dragging pauses the countdown. Can be swiped away (left, right or up).
  */
 export function VorleserToast() {
@@ -247,12 +247,12 @@ export function VorleserToast() {
         onPointerCancel={handlePointerUp}
       >
         <div className="vorleser-toast-glow" aria-hidden="true" />
-        {/* the same light, mirrored diagonally to the bottom left, in Surebet gold */}
-        <div className="vorleser-toast-glow np-glow-gold" aria-hidden="true" />
+        {/* the same light, mirrored diagonally to the bottom left, in Spotify green */}
+        <div className="vorleser-toast-glow np-glow-spot" aria-hidden="true" />
 
         <p className="vorleser-toast-kicker np-kicker">New projects</p>
 
-        {/* Two projects, split by a thin diagonal line: Vorleser left-aligned, Surebet right-aligned */}
+        {/* Two projects, split by a thin diagonal line: Vorleser left-aligned, Playlist Transfer right-aligned */}
         <div className="np-split">
           <div className="np-half np-left">
             <div className="np-head">
@@ -277,26 +277,27 @@ export function VorleserToast() {
 
           <div className="np-half np-right">
             <div className="np-head">
-              <p className="vorleser-toast-title np-title">Surebet</p>
-              {/* Surebet mark, animated: the gold line draws upwards, then clears upwards, and starts again */}
+              <p className="vorleser-toast-title np-title">Playlist Transfer</p>
+              {/* Playlist Transfer mark, animated once: the note draws itself in Apple pink fading into Spotify green */}
               <div className="np-logo np-logo-plain" aria-hidden="true">
                 <svg viewBox="0 0 64 64">
-                  <rect width="64" height="64" rx="16" fill="#22262a" />
-                  <path
-                    className="np-sb-line"
-                    d="M14 42.5l12-12 8 8 17-17"
-                    pathLength={1}
-                    fill="none"
-                    stroke="#d2a02a"
-                    strokeWidth="5.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
+                  <defs>
+                    <linearGradient id="np-pt-stroke" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stopColor="#ff2d6f" />
+                      <stop offset="1" stopColor="#1ed760" />
+                    </linearGradient>
+                  </defs>
+                  <rect width="64" height="64" rx="16" fill="#0b0b0d" />
+                  <g fill="none" stroke="url(#np-pt-stroke)" strokeWidth="4.6" strokeLinecap="round" strokeLinejoin="round">
+                    <path className="np-pt-draw" d="M24 45V17l22-5v28" pathLength={1} />
+                    <circle className="np-pt-draw np-pt-late" cx="18" cy="45" r="6.5" pathLength={1} />
+                    <circle className="np-pt-draw np-pt-late" cx="40" cy="40" r="6.5" pathLength={1} />
+                  </g>
                 </svg>
               </div>
             </div>
-            <p className="vorleser-toast-text np-text">Arbitrage in odds from official APIs, after fees.</p>
-            <Link href="/projects/surebet" className="vorleser-toast-primary np-cta np-cta-gold" onClick={() => dismiss("up")}>
+            <p className="vorleser-toast-text np-text">Your Apple Music playlists, now on Spotify.</p>
+            <Link href="/projects/playlist-transfer" className="vorleser-toast-primary np-cta np-cta-spot" onClick={() => dismiss("up")}>
               See the project
             </Link>
           </div>
