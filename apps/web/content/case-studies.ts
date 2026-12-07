@@ -164,7 +164,7 @@ export const caseStudies: CaseStudy[] = [
     slug: "surebet",
     title: "Surebet",
     logo: "surebet",
-    updated: "2026-11-18",
+    updated: "2026-12-07",
     seoTitle: "Surebet – arbitrage scanner on odds APIs",
     description:
       "Study project by Simon Schnetzer: odds from several official APIs, matched across sources, arbitrage found automatically and calculated after fees.",
@@ -175,7 +175,7 @@ export const caseStudies: CaseStudy[] = [
     links: [{ label: "Open Surebet", href: "/surebet/", icon: "app" }],
     intro: [
       "When bookmakers disagree enough about a game, you can bet on every outcome and still win whatever happens – a surebet. They are rare and usually last only minutes, so finding them is a data problem.",
-      "Surebet runs on my home server every ten minutes. It pulls odds from several official APIs, puts the same game from different sources together and checks every market. The public page shows only bookmakers with an Austrian or EU licence; at home I see everything and get a push message for every new find."
+      "Surebet runs on my home server every ten minutes. It pulls odds from several official APIs, puts the same game from different sources together and checks every market. The public page shows only bookmakers with an Austrian or EU licence; at home I see everything."
     ],
     sections: [
       {
@@ -194,7 +194,7 @@ export const caseStudies: CaseStudy[] = [
           "Free API tiers are small (some 250 requests a month), so each source gets a token bucket that spreads its quota evenly over the month or day",
           "One scan computes two views: everything for my home network, and a filtered public file with only licensed bookmakers and no internal details",
           "Daily checks on the server test the page, the scanner and that the public file never contains a blocked bookmaker",
-          "Push notifications for new surebets, failing sources, crashed scans and new bookmakers that still need a licence check"
+          "The state of every source on my home server dashboard; push notifications only for real operational problems – a crashed scan or a new bookmaker that still needs a licence check"
         ]
       },
       {

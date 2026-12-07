@@ -72,9 +72,9 @@ A study project Simon built on his own: it finds "surebets" – cases where book
 - matches the same game across sources with fuzzy team-name matching; it prefers not merging over merging wrongly, because a wrong match looks like a fake surebet
 - checks 1X2, winner and over/under markets; a calculator splits the stake so every outcome pays the same, including exchange commission and rounding
 - free API quotas are small, so each source has a token bucket that spreads requests evenly over the month or day
-- one scan produces two views: the full view on his home network with push notifications (ntfy) for every new find, and a public page that shows only bookmakers with an Austrian or EU licence and no internal details
+- one scan produces two views: the full view on his home network and a public page that shows only bookmakers with an Austrian or EU licence and no internal details
 - before publishing, Simon asked the data providers in writing whether derived values may be shown publicly (both confirmed) and checked the licence status of about 390 bookmaker names; no links to bookmakers, no ads, no betting brokerage
-- daily automated checks, push alerts for failing sources or crashed scans, a security review (escaping, response size limits, strict security headers)
+- daily automated checks, a dashboard with the state of every source, push alerts for crashed scans and new bookmakers that still need a licence check, a security review (escaping, response size limits, strict security headers)
 - interface in English and German, light and dark mode following the system settings
 - tech: Python standard library and SQLite for the scanner, plain HTML, CSS and JavaScript for the interface, nginx, Docker, Caddy, systemd timers
 - shows working with messy real-world data, careful product and legal judgement, and running a service end to end
