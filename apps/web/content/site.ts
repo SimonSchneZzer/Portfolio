@@ -6,7 +6,7 @@ export const site = {
   description:
     "Simon Schnetzer, frontend developer in Salzburg: clear interfaces for AI-supported products with React, Next.js and TypeScript. Projects, CV and a chat.",
   /** Last real change of the home page (YYYY-MM-DD) – sitemap lastmod */
-  updated: "2026-11-18",
+  updated: "2026-12-07",
   jobTitle: "Frontend Developer",
   employer: { name: "neke-neke GmbH", url: "https://neke-neke.com" },
   locality: "Salzburg",

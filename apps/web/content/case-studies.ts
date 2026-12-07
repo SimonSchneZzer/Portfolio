@@ -210,6 +210,57 @@ export const caseStudies: CaseStudy[] = [
     schemaType: "WebApplication"
   },
   {
+    slug: "playlist-transfer",
+    title: "Playlist Transfer",
+    logo: "playlist",
+    updated: "2026-12-07",
+    seoTitle: "Playlist Transfer – Apple Music to Spotify",
+    description:
+      "Own project by Simon Schnetzer: move an Apple Music playlist to Spotify, check every match and save it privately in your own Spotify account.",
+    role: "Concept, research, design and development",
+    period: "2026",
+    tagline: "Paste a link, check the matches, and the playlist is in your own Spotify – nothing more to read than you need.",
+    image: { src: "/images/projects/playlist-transfer.jpg", alt: "Playlist Transfer with Apple Music's Today's Hits: every track next to its Spotify match, 100 of 100 found" },
+    links: [
+      { label: "Open Playlist Transfer", href: "/playlist-transfer/", icon: "app" },
+      { label: "Source code on GitHub", href: "https://github.com/SimonSchneZzer/playlist-transfer", icon: "github" }
+    ],
+    intro: [
+      "Switching from Apple Music to Spotify usually means rebuilding playlists by hand, or handing a third-party service access to both accounts. Playlist Transfer does it in three steps: paste a public Apple Music link (or drop the exported file), check the matches, and the playlist is created privately in your own Spotify account.",
+      "It only works in this direction, and the page says why: writing playlists to Apple Music needs Apple's paid developer programme. I would rather be honest about that than pretend."
+    ],
+    sections: [
+      {
+        heading: "What it does",
+        items: [
+          "Reads the first 100 tracks from a public Apple Music link; for longer playlists the exported file from the Music app (XML, text or M3U) is read entirely in the browser and never uploaded",
+          "Finds every track on Spotify and shows each pair side by side: sure, check or not found, with a search for the rest",
+          "Signing in with Spotify creates the playlist privately in the visitor's own account; without an approved account, the matched links can be copied and pasted into a playlist in the Spotify desktop app",
+          "Interface follows the system language (English and German); explanations sit behind small question marks that open short animated tutorials"
+        ]
+      },
+      {
+        heading: "Matching without shared IDs",
+        items: [
+          "Apple's public pages carry no ISRC codes, so tracks are compared by title, artists, duration and album",
+          "Live, remix and acoustic versions count as different recordings, a wrong main artist is never preselected, and a different album with a noticeably different length is marked for review",
+          "It would rather ask than guess: a wrong \"sure\" ends up in someone's playlist, a \"check\" costs one click",
+          "Unit tests cover the page parser, the scoring and the file formats; a daily check on my home server tests that Apple links are still readable and that the Spotify search still matches"
+        ]
+      },
+      {
+        heading: "Running it carefully",
+        items: [
+          "Node.js without dependencies and without a database; Spotify tokens stay in memory only, and searches are cached and rate-limited per visitor",
+          "Spotify's development mode allows five approved accounts, so others can request access through a form or use the copy-links route",
+          "Push notifications when Apple changes its page structure, the Spotify quota runs out or someone asks for access; usage numbers on my home server dashboard"
+        ]
+      }
+    ],
+    stack: ["Node.js", "JavaScript", "HTML", "CSS", "Spotify Web API", "OAuth", "Docker", "Caddy", "Playwright"],
+    schemaType: "WebApplication"
+  },
+  {
     slug: "portfolio-chatbot",
     title: "Portfolio with AI chatbot",
     logo: "chatbot",

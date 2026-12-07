@@ -24,6 +24,7 @@
 - automated deploys on push, daily functional checks, nightly backups, push notifications (ntfy) for errors and events
 - browser automation with Playwright to check interfaces and animations
 - integrating third-party REST APIs with small free quotas (rate limiting, spreading requests over time)
+- OAuth sign-in with the Spotify Web API (authorization code flow, tokens kept server-side), Node.js services without dependencies
 - localisation (English/German) and light/dark themes in plain HTML, CSS and JavaScript
 
 ## Design Tools

@@ -6,7 +6,7 @@ export interface FocusArea {
   icon: FocusIconName;
 }
 
-export type ProjectLogoName = "vorleser" | "progressa" | "compass" | "surebet" | "ai-client" | "chatbot";
+export type ProjectLogoName = "vorleser" | "progressa" | "compass" | "surebet" | "playlist" | "ai-client" | "chatbot";
 
 export type LinkIconName = "cv" | "linkedin" | "github" | "email" | "phone";
 
@@ -100,13 +100,13 @@ export const portfolioContent = {
       ctaLabel: "Open app"
     },
     {
-      title: "Curriculum Compass",
-      caseStudy: "curriculum-compass",
-      logo: "compass",
+      title: "Playlist Transfer",
+      caseStudy: "playlist-transfer",
+      logo: "playlist",
       role: "Solo developer, own project",
       summary:
-        "A tailored view of all 39 FH Salzburg curricula: pick your major and electives and see each semester at a glance. Works offline, data checked weekly.",
-      href: "/compass/",
+        "Moves an Apple Music playlist to Spotify: paste a link, check every match, and the playlist lands privately in your own account. Careful matching without shared IDs, explanations only on request.",
+      href: "/playlist-transfer/",
       ctaLabel: "Open app"
     },
     {

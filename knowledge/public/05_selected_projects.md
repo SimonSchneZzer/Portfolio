@@ -80,6 +80,23 @@ A study project Simon built on his own: it finds "surebets" – cases where book
 - shows working with messy real-world data, careful product and legal judgement, and running a service end to end
 - it is a study project, not betting advice and not a commercial service
 
+## Playlist Transfer – Apple Music playlists to Spotify
+**Role:** Solo developer (own project)  
+since 12/2026  
+Links: https://simon.schnetzer.at/playlist-transfer/, https://simon.schnetzer.at/projects/playlist-transfer (case study) and https://github.com/SimonSchneZzer/playlist-transfer
+
+A web app Simon built on his own that moves an Apple Music playlist to Spotify in three steps: paste a link, check the matches, create the playlist.
+
+- reads the first 100 tracks from a public Apple Music link; longer playlists come from the file exported by the Music app (XML, text or M3U), which is read only in the browser and never uploaded
+- only Apple Music → Spotify, and the page says why: creating playlists in Apple Music needs Apple's paid developer programme
+- matching without shared IDs (Apple's public pages have no ISRC): title, artists, duration and album are scored; live/remix/acoustic versions count as different recordings, a wrong main artist is never preselected, and a different album with a noticeably different length is marked for review – it would rather ask than guess
+- every pair is shown side by side as sure, check or not found, with a search for the rest
+- signing in with Spotify (OAuth) creates the playlist privately in the visitor's own account; Spotify's development mode allows five approved accounts, so everyone else can copy the matched links and paste them into a playlist in the Spotify desktop app, or request access through a form
+- design: almost black with neon Apple pink and Spotify green, very large type, as little text as possible – explanations sit behind question marks that open short animated tutorials; English and German following the system language
+- tech: Node.js without dependencies and without a database, plain HTML, CSS and JavaScript, Spotify Web API; tokens only in memory, cached and rate-limited searches; self-hosted with Docker and Caddy
+- operations: unit tests for parser, scoring and file formats, daily checks on the home server (page loads, Apple link readable, Spotify search matches), push notifications for problems and access requests, usage numbers on his home server dashboard
+- shows API integration with OAuth, careful matching of messy real-world data, and a bold, minimal interface
+
 ## LSD – Lazy Student Dashboard
 **Role:** Frontend Developer and UX Designer  
 FH Salzburg, 2025, team of 2  

@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${site.url}/compass/`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${site.url}/vorleser/`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${site.url}/surebet/`, changeFrequency: "daily", priority: 0.7 },
+    { url: `${site.url}/playlist-transfer/`, changeFrequency: "monthly", priority: 0.8 },
     ...caseStudies.map((study) => ({
       url: `${site.url}/projects/${study.slug}`,
       lastModified: study.updated,

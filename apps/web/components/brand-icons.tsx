@@ -89,6 +89,24 @@ export function ProjectLogo({ name }: { name: ProjectLogoName }) {
           <path d="M14 42.5l12-12 8 8 17-17" fill="none" stroke="#d2a02a" strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       );
+    case "playlist":
+      return (
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="logo-playlist-stroke" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stopColor="#ff2d6f" />
+              <stop offset="1" stopColor="#1ed760" />
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="16" fill="#0b0b0d" />
+          {/* same mark as the Playlist Transfer app icon: a note, Apple pink fading into Spotify green */}
+          <g fill="none" stroke="url(#logo-playlist-stroke)" strokeWidth="4.6" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M24 45V17l22-5v28" />
+            <circle cx="18" cy="45" r="6.5" />
+            <circle cx="40" cy="40" r="6.5" />
+          </g>
+        </svg>
+      );
     case "ai-client":
       return (
         <svg viewBox="0 0 48 48" aria-hidden="true">

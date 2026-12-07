@@ -7,8 +7,8 @@ It intentionally excludes private or out-of-scope material such as politics, rel
 ## Links (public, may be shared in answers)
 - Portfolio: https://simon.schnetzer.at
 - CV (PDF, web version without private contact details): https://simon.schnetzer.at/simon-schnetzer-cv.pdf
-- Case studies: https://simon.schnetzer.at/projects/vorleser, https://simon.schnetzer.at/projects/progressa, https://simon.schnetzer.at/projects/curriculum-compass, https://simon.schnetzer.at/projects/surebet, https://simon.schnetzer.at/projects/portfolio-chatbot
-- Apps: Vorleser https://simon.schnetzer.at/vorleser/, Curriculum Compass https://simon.schnetzer.at/compass/, Surebet https://simon.schnetzer.at/surebet/, Progressa https://app.progressa.team/
+- Case studies: https://simon.schnetzer.at/projects/vorleser, https://simon.schnetzer.at/projects/progressa, https://simon.schnetzer.at/projects/curriculum-compass, https://simon.schnetzer.at/projects/surebet, https://simon.schnetzer.at/projects/playlist-transfer, https://simon.schnetzer.at/projects/portfolio-chatbot
+- Apps: Vorleser https://simon.schnetzer.at/vorleser/, Curriculum Compass https://simon.schnetzer.at/compass/, Surebet https://simon.schnetzer.at/surebet/, Playlist Transfer https://simon.schnetzer.at/playlist-transfer/, Progressa https://app.progressa.team/
 - LinkedIn: https://www.linkedin.com/in/simonschnetzerat/ · GitHub: https://github.com/SimonSchneZzer
 
 ## Identity
@@ -47,6 +47,7 @@ It intentionally excludes private or out-of-scope material such as politics, rel
 - Progressa: real-time Kanban app with an AI coach, FH Salzburg 2026, team of 5; Simon was project lead / Scrum Master and frontend developer; React and Supabase; the team used Progressa to manage its own development; https://app.progressa.team/
 - Curriculum Compass: solo-developed own project since 11/2026; tailored view of all 39 FH Salzburg degree programmes (majors, electives, ECTS, SWS, workload per semester), works offline, English and German; Python data pipeline from the official curriculum pages with a weekly check on his home server; plain HTML/CSS/JavaScript; https://simon.schnetzer.at/compass/ and https://github.com/SimonSchneZzer/curriculum-compass
 - Surebet: solo-developed study project since 11/2026 that finds arbitrage opportunities in odds from several official APIs, matches games across sources and calculates stakes after fees; public page shows only Austrian/EU-licensed bookmakers; Python and SQLite scanner on his home server, plain HTML/CSS/JavaScript interface; source code private; https://simon.schnetzer.at/surebet/
+- Playlist Transfer: solo-developed own project since 12/2026 that moves Apple Music playlists to Spotify (only this direction, because writing to Apple Music needs Apple's paid developer programme); reads a public Apple Music link (first 100 tracks) or the exported file in the browser, matches tracks by title, artists, duration and album without ISRC, creates a private playlist in the visitor's own Spotify account via OAuth, or copies the links; Node.js without dependencies, plain HTML/CSS/JavaScript, Spotify Web API; https://simon.schnetzer.at/playlist-transfer/ and https://github.com/SimonSchneZzer/playlist-transfer
 - LSD (Lazy Student Dashboard): web app for tracking attendance and study progress, FH Salzburg 2025, team of 2; Simon did frontend development and UX design; Next.js and React
 - Seek Discomfort: Fullstack Developer / Designer; high-fidelity prototype combining concept work, UI work, and technical implementation
 - Portfolio chatbot: Prompt Engineer / Fullstack Developer; Next.js and Fastify, curated knowledge base with guardrails, Gemma 4 on Cloudflare Workers AI with a self-hosted Ollama fallback on his home server

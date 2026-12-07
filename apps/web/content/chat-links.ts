@@ -10,6 +10,8 @@ export const chatLinkTerms: { term: string; href: string }[] = [
   { term: "Progressa", href: "https://app.progressa.team/" },
   { term: "Curriculum Compass", href: "/compass/" },
   { term: "Surebet", href: "/surebet/" },
+  { term: "Playlist Transfer", href: "/playlist-transfer/" },
+  { term: "Playlist-Transfer", href: "/playlist-transfer/" },
   // CV (this site)
   { term: "CV", href: "/simon-schnetzer-cv.pdf" },
   { term: "Lebenslauf", href: "/simon-schnetzer-cv.pdf" },
@@ -24,6 +26,8 @@ export const chatLinkTerms: { term: string; href: string }[] = [
   { term: "Supabase", href: "https://supabase.com" },
   { term: "Docker", href: "https://www.docker.com" },
   { term: "Fastify", href: "https://fastify.dev" },
+  { term: "Node.js", href: "https://nodejs.org" },
+  { term: "Spotify Web API", href: "https://developer.spotify.com/documentation/web-api" },
   { term: "Caddy", href: "https://caddyserver.com" },
   { term: "nginx", href: "https://nginx.org" },
   { term: "SQLite", href: "https://sqlite.org" },
