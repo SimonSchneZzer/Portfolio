@@ -17,6 +17,13 @@ interface ChatMessage {
   role: Role;
   content: string;
   sources?: SourceContext[];
+  /** Technical reason when the reply failed (shown only in a bug report, never as text) */
+  error?: string;
+}
+
+/** Opens the site's "Report a problem" dialog (mounted by the redesigned shell). */
+export function openFeedback(kind: "bug" | "idea", context?: string) {
+  window.dispatchEvent(new CustomEvent("rd-feedback", { detail: { kind, context } }));
 }
 
 interface StarterPrompt {
@@ -295,11 +302,11 @@ export function ChatShell({
   const [draft, setDraft] = useState("");
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [isStreaming, setIsStreaming] = useState(false);
-  const [error, setError] = useState<string | null>(null);
   const [animatedPlaceholder, setAnimatedPlaceholder] = useState(defaultPlaceholder);
   const [animatedPlaceholderVisibleCount, setAnimatedPlaceholderVisibleCount] = useState(defaultPlaceholder.length);
   const messagesRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
+  const submitRef = useRef<HTMLButtonElement | null>(null);
   const abortControllerRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
@@ -389,12 +396,16 @@ export function ChatShell({
   const askedRef = useRef<number | null>(null);
   useEffect(() => {
     if (!question || askedRef.current === question.id) return;
-    askedRef.current = question.id;
-    void runChat(question.text);
+    // Deferred so React's dev double-mount (which aborts running requests) cannot swallow the question
+    const timer = window.setTimeout(() => {
+      askedRef.current = question.id;
+      void runChat(question.text);
+    }, 0);
+    return () => window.clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [question]);
 
-  async function runChat(messageText: string) {
+  async function runChat(messageText: string, history?: ChatMessage[]) {
     const trimmed = messageText.trim();
 
     if (!trimmed || isStreaming) {
@@ -403,7 +414,9 @@ export function ChatShell({
 
     const userMessage = createMessage("user", trimmed);
     const assistantMessage = createMessage("assistant", "");
-    const outboundMessages = messages
+    const base = history ?? messages;
+    const outboundMessages = base
+      .filter((message) => !message.error)
       .map((message) => ({
         role: message.role,
         content: message.content
@@ -414,9 +427,8 @@ export function ChatShell({
       });
 
     setDraft("");
-    setError(null);
     setIsStreaming(true);
-    setMessages((current) => [...current, userMessage, assistantMessage]);
+    setMessages((current) => [...(history ?? current), userMessage, assistantMessage]);
 
     const abortController = new AbortController();
     abortControllerRef.current = abortController;
@@ -529,13 +541,13 @@ export function ChatShell({
 
       const message = chatError instanceof Error ? chatError.message : "The request failed.";
 
-      setError(message);
       setMessages((current) =>
         current.map((entry) =>
           entry.id === assistantMessage.id
             ? {
                 ...entry,
-                content: "The chat ran into a problem while preparing the reply. Please try again."
+                content: "The chat ran into a problem while preparing the reply. Please try again.",
+                error: message
               }
             : entry
         )
@@ -549,6 +561,14 @@ export function ChatShell({
     }
   }
 
+  /** Removes the failed reply (and its question) and asks the question again. */
+  function retry(id: string) {
+    const index = messages.findIndex((m) => m.id === id);
+    const question = messages.slice(0, index).reverse().find((m) => m.role === "user");
+    if (!question) return;
+    void runChat(question.content, messages.filter((m) => m.id !== id && m.id !== question.id));
+  }
+
   function handleStop() {
     abortControllerRef.current?.abort();
   }
@@ -559,6 +579,13 @@ export function ChatShell({
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
+    // Tab takes over the suggested question from the placeholder and moves on to the send button
+    if (event.key === "Tab" && !event.shiftKey && !draft.trim() && animatedPlaceholder !== defaultPlaceholder) {
+      event.preventDefault();
+      setDraft(animatedPlaceholder);
+      window.setTimeout(() => submitRef.current?.focus(), 0);
+      return;
+    }
     if (event.key === "Enter" && !event.shiftKey) {
       event.preventDefault();
       void runChat(draft);
@@ -631,7 +658,7 @@ export function ChatShell({
             const isStreamingMessage = isStreaming && message.role === "assistant" && index === messages.length - 1;
 
             return (
-              <article key={message.id} className={`chat-message ${message.role}`}>
+              <article key={message.id} className={`chat-message ${message.role}${message.error ? " is-error" : ""}`}>
                 <div className="message-card">
                   <div className="message-body">
                     {message.content ? (
@@ -644,6 +671,12 @@ export function ChatShell({
                       <ThinkingIndicator />
                     ) : null}
                   </div>
+                  {message.error ? (
+                    <div className="message-error-actions">
+                      <button type="button" onClick={() => retry(message.id)}>Try again</button>
+                      <button type="button" onClick={() => openFeedback("bug", `Chat reply failed: ${message.error}`)}>Report problem</button>
+                    </div>
+                  ) : null}
                 </div>
               </article>
             );
@@ -688,7 +721,7 @@ export function ChatShell({
                 </svg>
               </button>
             ) : (
-              <button type="submit" className="chat-submit" disabled={!draft.trim()} aria-label="Send">
+              <button ref={submitRef} type="submit" className="chat-submit" disabled={!draft.trim()} aria-label="Send">
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <line x1="3" y1="8" x2="13" y2="8" />
                   <polyline points="9,4 13,8 9,12" />
@@ -698,10 +731,10 @@ export function ChatShell({
           </div>
         </form>
 
-        {error ? <p className="error-banner">{error}</p> : null}
-
         <p className="chat-privacy-note">
           Answers are AI-generated via Cloudflare. Please don&apos;t share personal data. <a href="/legal#privacy">Privacy</a>
+          {" · "}
+          <button type="button" className="chat-report-link" onClick={() => openFeedback("bug", "Chat")}>Report a problem</button>
         </p>
       </div>
 

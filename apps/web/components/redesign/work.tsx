@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { TLink } from "./transition";
 import { portfolioContent } from "@/content/portfolio";
 
 const images: Record<string, string> = {
@@ -33,24 +33,24 @@ export function Work() {
         <p>{String(projects.length).padStart(2, "0")} projects · built and shipped</p>
       </div>
       <div className="rd-grid">
-        <Link href={`/projects/${lead.caseStudy}`} className="rd-card rd-card-wide rd-reveal">
-          <div className="rd-card-img"><img src={images[lead.caseStudy!]} alt={`${lead.title} screenshot`} /></div>
+        <TLink href={`/projects/${lead.caseStudy}`} className="rd-card rd-card-wide rd-reveal">
+          <div className="rd-card-img"><img src={images[lead.caseStudy!]} alt={`${lead.title} screenshot`} data-vt={`shot-${lead.caseStudy}`} /></div>
           <div className="rd-card-body">
             <p className="rd-kicker">01 · {tag[lead.caseStudy!]}</p>
-            <h3>{lead.title}</h3>
+            <h3 data-vt={`title-${lead.caseStudy}`}>{lead.title}</h3>
             <p>{lead.summary}</p>
             <span className="rd-more">Case study →</span>
           </div>
-        </Link>
+        </TLink>
         {rest.map((p, i) => (
-          <Link key={p.title} href={`/projects/${p.caseStudy}`} className="rd-card rd-reveal" style={{ transitionDelay: `${i * 80}ms` }}>
-            <div className="rd-card-img"><img src={images[p.caseStudy!]} alt={`${p.title} screenshot`} /></div>
+          <TLink key={p.title} href={`/projects/${p.caseStudy}`} className="rd-card rd-reveal" style={{ transitionDelay: `${i * 80}ms` }}>
+            <div className="rd-card-img"><img src={images[p.caseStudy!]} alt={`${p.title} screenshot`} data-vt={`shot-${p.caseStudy}`} /></div>
             <div className="rd-card-body">
               <p className="rd-kicker">{String(i + 2).padStart(2, "0")} · {tag[p.caseStudy!]}</p>
-              <h3>{p.title}</h3>
+              <h3 data-vt={`title-${p.caseStudy}`}>{p.title}</h3>
               <p>{short[p.caseStudy!] ?? p.summary}</p>
             </div>
-          </Link>
+          </TLink>
         ))}
         {client ? (
           <div className="rd-card rd-card-wide rd-card-text rd-reveal">

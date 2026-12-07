@@ -1,6 +1,8 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+
+const suggestion = "What has Simon built?";
 import { ChatShell } from "@/components/chat-shell";
 
 /** "Ask my AI" section: the question opens the existing chat in a dialog that slides in and out. */
@@ -18,6 +20,7 @@ export function AskSection() {
       d.classList.remove("is-closing");
       d.showModal();
     }
+    if (!text?.trim()) setTimeout(() => d?.querySelector<HTMLTextAreaElement>(".chat-input")?.focus(), 60);
   }
 
   function close() {
@@ -26,6 +29,17 @@ export function AskSection() {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return d.close();
     d.classList.add("is-closing");
     d.addEventListener("animationend", () => { d.classList.remove("is-closing"); d.close(); }, { once: true });
+  }
+
+  const askRef = useRef<HTMLButtonElement | null>(null);
+
+  // Tab takes over the suggested question and jumps to the Ask button, so Enter sends it right away
+  function onKey(e: KeyboardEvent<HTMLInputElement>) {
+    if (e.key === "Tab" && !e.shiftKey && !draft.trim()) {
+      e.preventDefault();
+      setDraft(suggestion);
+      askRef.current?.focus();
+    }
   }
 
   function submit(e: FormEvent) {
@@ -42,8 +56,8 @@ export function AskSection() {
       </div>
       <form onSubmit={submit} className="rd-ask-form">
         <label htmlFor="rd-ask-input" className="rd-sr">Your question</label>
-        <input id="rd-ask-input" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="What has Simon built?" autoComplete="off" />
-        <button type="submit" className="rd-btn rd-btn-accent">Ask</button>
+        <input id="rd-ask-input" value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={onKey} placeholder={suggestion} autoComplete="off" />
+        <button ref={askRef} type="submit" className="rd-btn rd-btn-accent">Ask</button>
       </form>
       <dialog
         ref={dialogRef}

@@ -1,5 +1,6 @@
-import Link from "next/link";
 import { portfolioContent } from "@/content/portfolio";
+import { TLink } from "./transition";
+import { FeedbackLink } from "./feedback";
 
 export function Footer() {
   return (
@@ -7,7 +8,9 @@ export function Footer() {
       <span>© {new Date().getFullYear()} Simon Schnetzer · Salzburg</span>
       <span className="rd-footer-links">
         {portfolioContent.links.map((l) => <a key={l.href} href={l.href} target="_blank" rel="noopener">{l.label}</a>)}
-        <Link href="/legal">Legal</Link>
+        <FeedbackLink>Report a problem</FeedbackLink>
+        <FeedbackLink kind="idea">Suggest an idea</FeedbackLink>
+        <TLink href="/legal">Legal</TLink>
       </span>
     </footer>
   );

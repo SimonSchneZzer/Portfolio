@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ActionIcon, ArrowIcon, ProjectLogo } from "@/components/brand-icons";
 import { caseStudies, getCaseStudy } from "@/content/case-studies";
 import { site } from "@/content/site";
-import "./project-page.css";
+import { Shell } from "@/components/redesign/shell";
+import { TLink } from "@/components/redesign/transition";
 
 type Params = Promise<{ slug: string }>;
 
@@ -72,108 +72,91 @@ export default async function ProjectPage({ params }: { params: Params }) {
     ]
   };
   const otherStudies = caseStudies.filter((other) => other.slug !== study.slug);
+  const shot = (s: typeof study) => s.image.darkSrc ?? s.image.src;
 
   return (
-    <main className="project-page">
+    <Shell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <article className="rd-project">
+        <TLink href="/#work" className="rd-back">← All work</TLink>
 
-      <nav className="project-page-nav" aria-label="Breadcrumb">
-        <Link href="/">← Simon Schnetzer</Link>
-      </nav>
-
-      <article className="project-page-card surface">
-        <header className="project-page-header">
-          <span className="project-page-logo">
-            <ProjectLogo name={study.logo} />
-          </span>
-          <div>
-            <p className="section-kicker">{study.period}</p>
-            <h1>{study.title}</h1>
-            <p className="project-page-tagline">{study.tagline}</p>
+        <header className="rd-project-head">
+          <div className="rd-project-title">
+            <p className="rd-kicker">{study.period}</p>
+            <h1 style={{ viewTransitionName: `title-${study.slug}` }}>{study.title}</h1>
+            <p className="rd-lead">{study.tagline}</p>
+          </div>
+          <div className="rd-project-meta">
+            <span className="rd-project-logo"><ProjectLogo name={study.logo} /></span>
+            <p><span>My role</span>{study.role}</p>
+            <div className="rd-project-links">
+              {study.links.map((link, i) => {
+                const external = link.href.startsWith("http");
+                return (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    className={`rd-btn ${i === 0 ? "rd-btn-accent" : "rd-btn-ghost"}`}
+                    target={external ? "_blank" : undefined}
+                    rel={external ? "noopener noreferrer" : undefined}
+                  >
+                    <ActionIcon kind={link.icon} />
+                    {link.label}
+                    {external && link.icon !== "app" ? <ArrowIcon direction="up-right" size={12} /> : null}
+                  </a>
+                );
+              })}
+            </div>
           </div>
         </header>
 
-        <p className="project-page-role">
-          <span>My role</span> {study.role}
-        </p>
-
-        <div className="project-page-links">
-          {study.links.map((link) => {
-            const external = link.href.startsWith("http");
-            return (
-              <a
-                key={link.href}
-                href={link.href}
-                className="hero-action hero-action-secondary project-page-action"
-                target={external ? "_blank" : undefined}
-                rel={external ? "noopener noreferrer" : undefined}
-              >
-                <ActionIcon kind={link.icon} />
-                {link.label}
-                {external && link.icon !== "app" ? <ArrowIcon direction="up-right" size={12} /> : null}
-              </a>
-            );
-          })}
-        </div>
-
-        <figure className="project-page-figure">
-          <picture>
-            {study.image.darkSrc ? <source srcSet={study.image.darkSrc} media="(prefers-color-scheme: dark)" /> : null}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={study.image.src} alt={study.image.alt} width={1440} height={900} loading="lazy" />
-          </picture>
+        <figure className="rd-project-shot">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={shot(study)} alt={study.image.alt} width={1440} height={900} style={{ viewTransitionName: `shot-${study.slug}` }} />
         </figure>
 
-        <div className="project-page-intro">
-          {study.intro.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
+        <div className="rd-project-intro rd-reveal">
+          {study.intro.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         </div>
 
         {study.sections.map((section) => (
-          <section key={section.heading} className="project-page-section">
+          <section key={section.heading} className="rd-project-section rd-reveal">
             <h2>{section.heading}</h2>
-            <ul>
-              {section.items.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
+            <ul>{section.items.map((item) => <li key={item}>{item}</li>)}</ul>
           </section>
         ))}
 
-        <section className="project-page-section">
+        <section className="rd-project-section rd-reveal">
           <h2>Tech</h2>
-          <ul className="project-page-stack">
-            {study.stack.map((tech) => (
-              <li key={tech}>{tech}</li>
-            ))}
-          </ul>
+          <ul className="rd-chips">{study.stack.map((tech) => <li key={tech}>{tech}</li>)}</ul>
         </section>
       </article>
 
-      <nav className="project-page-more" aria-label="More projects">
-        <p className="section-kicker">More projects</p>
-        <div className="project-page-more-grid">
-          {otherStudies.map((other) => (
-            <Link key={other.slug} href={`/projects/${other.slug}`} className="project-page-more-card">
-              <span className="project-page-more-logo">
-                <ProjectLogo name={other.logo} />
-              </span>
-              <span>
-                <strong>{other.title}</strong>
-                <span>{other.tagline}</span>
-              </span>
-            </Link>
+      <nav className="rd-section rd-more" aria-label="More projects">
+        <div className="rd-head rd-reveal"><h2>More projects</h2></div>
+        <div className="rd-grid">
+          {otherStudies.map((other, i) => (
+            <TLink key={other.slug} href={`/projects/${other.slug}`} className="rd-card rd-reveal" style={{ transitionDelay: `${i * 60}ms` }}>
+              <div className="rd-card-img">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={shot(other)} alt="" data-vt={`shot-${other.slug}`} />
+              </div>
+              <div className="rd-card-body">
+                <h3 data-vt={`title-${other.slug}`}>{other.title}</h3>
+                <p>{other.tagline}</p>
+              </div>
+            </TLink>
           ))}
         </div>
-        <Link href="/#chat" className="hero-action hero-action-primary project-page-home">
-          <svg className="project-page-home-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z" />
-          </svg>
-          Ask me about my work in the chat
-          <ArrowIcon />
-        </Link>
       </nav>
-    </main>
+
+      <section className="rd-ask rd-reveal">
+        <div>
+          <h2>Questions about {study.title}?</h2>
+          <p>Ask my AI – it knows my projects in detail.</p>
+        </div>
+        <TLink href="/#ask" className="rd-btn rd-btn-accent">Ask my AI →</TLink>
+      </section>
+    </Shell>
   );
 }

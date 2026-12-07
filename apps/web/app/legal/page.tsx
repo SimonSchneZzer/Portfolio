@@ -89,10 +89,20 @@ export default function LegalPage() {
           </p>
           <p>Legal basis: your request (Art. 6(1)(b) GDPR) and legitimate interest in preventing abuse (Art. 6(1)(f) GDPR).</p>
 
+          <h2>Report a problem or idea</h2>
+          <p>
+            If you use &ldquo;Report a problem&rdquo; or &ldquo;Suggest an idea&rdquo;, your message is sent through the
+            form service Web3Forms, which forwards it to me as an e-mail. It contains what you write, your e-mail address
+            only if you enter one, and – unless you untick it – technical details shown in the form before sending (page
+            address, browser, language, window size and, if the chat failed, the error). I use it only to answer and to
+            fix the problem, and delete the e-mail when it is done. Legal basis: your request (Art. 6(1)(b) GDPR).
+          </p>
+
           <h2>Stored in your browser</h2>
           <p>
             The site remembers in your browser&apos;s session storage whether you have already closed the notice about
-            the Vorleser project. This is not sent anywhere and is deleted when you close the tab.
+            the Vorleser project. To prevent floods of messages, the times of your last reports (at most three per hour)
+            are kept in local storage; nothing else. None of this is sent anywhere.
           </p>
 
           <h2>Curriculum Compass</h2>
