@@ -1,15 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
-import { animatedPlaceholderPrompts, compactPlaceholderPrompts, compactPromptsMedia } from "@/components/chat-shell";
+import { InputPromptOverlay, animatedPlaceholderPrompts, compactPlaceholderPrompts, compactPromptsMedia } from "@/components/chat-shell";
 
 /** Types the same example questions as the chat into the placeholder, letter by letter, while the field is empty. */
 function useTypedSuggestion(paused: boolean) {
-  const [state, setState] = useState({ full: animatedPlaceholderPrompts[0], shown: "" });
+  const [state, setState] = useState({ full: animatedPlaceholderPrompts[0], count: 0, animate: true });
   useEffect(() => {
     const prompts = matchMedia(compactPromptsMedia).matches ? compactPlaceholderPrompts : animatedPlaceholderPrompts;
     if (paused || matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setState({ full: prompts[0], shown: prompts[0] });
+      setState({ full: prompts[0], count: prompts[0].length, animate: false });
       return;
     }
     let i = 0, n = 0, deleting = false, timer: number | undefined;
@@ -17,13 +17,13 @@ function useTypedSuggestion(paused: boolean) {
       const p = prompts[i];
       if (!deleting) {
         n += 1;
-        setState({ full: p, shown: p.slice(0, n) });
+        setState({ full: p, count: n, animate: true });
         if (n === p.length) { deleting = true; timer = window.setTimeout(tick, 1850); return; }
         timer = window.setTimeout(tick, 78);
         return;
       }
       n -= 1;
-      setState({ full: p, shown: p.slice(0, Math.max(n, 0)) });
+      setState({ full: p, count: Math.max(n, 0), animate: true });
       if (n <= 0) { i = (i + 1) % prompts.length; deleting = false; timer = window.setTimeout(tick, 340); return; }
       timer = window.setTimeout(tick, 36);
     };
@@ -86,7 +86,10 @@ export function AskSection() {
       </div>
       <form onSubmit={submit} className="rd-ask-form">
         <label htmlFor="rd-ask-input" className="rd-sr">Your question</label>
-        <input id="rd-ask-input" value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={onKey} placeholder={suggestion.shown || " "} autoComplete="off" />
+        <span className="rd-ask-field">
+          {draft ? null : <InputPromptOverlay text={suggestion.full} visibleCount={suggestion.count} animateCharacters={suggestion.animate} />}
+          <input id="rd-ask-input" value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={onKey} autoComplete="off" />
+        </span>
         <button ref={askRef} type="submit" className="rd-btn rd-btn-accent">Ask</button>
       </form>
       <dialog

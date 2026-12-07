@@ -258,7 +258,7 @@ function AnimatedAssistantMarkdown({
   );
 }
 
-function InputPromptOverlay({
+export function InputPromptOverlay({
   text,
   visibleCount,
   animateCharacters
