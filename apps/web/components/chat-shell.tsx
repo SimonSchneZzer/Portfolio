@@ -284,10 +284,13 @@ function InputPromptOverlay({
 
 export function ChatShell({
   onToggleCollapse,
-  showCloseButton = false
+  showCloseButton = false,
+  question
 }: {
   onToggleCollapse: () => void;
   showCloseButton?: boolean;
+  /** Asked once as soon as it changes (e.g. typed into the home page's "Ask my AI" field). */
+  question?: { text: string; id: number };
 }) {
   const [draft, setDraft] = useState("");
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -382,6 +385,14 @@ export function ChatShell({
       abortControllerRef.current?.abort();
     };
   }, []);
+
+  const askedRef = useRef<number | null>(null);
+  useEffect(() => {
+    if (!question || askedRef.current === question.id) return;
+    askedRef.current = question.id;
+    void runChat(question.text);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [question]);
 
   async function runChat(messageText: string) {
     const trimmed = messageText.trim();

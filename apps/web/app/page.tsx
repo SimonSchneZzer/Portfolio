@@ -1,5 +1,5 @@
-import { HomeShell } from "@/components/home-shell";
+import { Home } from "@/components/redesign/home";
 
-export default function Home() {
-  return <HomeShell />;
+export default function Page() {
+  return <Home />;
 }
