@@ -1,8 +1,37 @@
 "use client";
 
-import { useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { animatedPlaceholderPrompts, compactPlaceholderPrompts, compactPromptsMedia } from "@/components/chat-shell";
 
-const suggestion = "What has Simon built?";
+/** Types the same example questions as the chat into the placeholder, letter by letter, while the field is empty. */
+function useTypedSuggestion(paused: boolean) {
+  const [state, setState] = useState({ full: animatedPlaceholderPrompts[0], shown: "" });
+  useEffect(() => {
+    const prompts = matchMedia(compactPromptsMedia).matches ? compactPlaceholderPrompts : animatedPlaceholderPrompts;
+    if (paused || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setState({ full: prompts[0], shown: prompts[0] });
+      return;
+    }
+    let i = 0, n = 0, deleting = false, timer: number | undefined;
+    const tick = () => {
+      const p = prompts[i];
+      if (!deleting) {
+        n += 1;
+        setState({ full: p, shown: p.slice(0, n) });
+        if (n === p.length) { deleting = true; timer = window.setTimeout(tick, 1850); return; }
+        timer = window.setTimeout(tick, 78);
+        return;
+      }
+      n -= 1;
+      setState({ full: p, shown: p.slice(0, Math.max(n, 0)) });
+      if (n <= 0) { i = (i + 1) % prompts.length; deleting = false; timer = window.setTimeout(tick, 340); return; }
+      timer = window.setTimeout(tick, 36);
+    };
+    timer = window.setTimeout(tick, 360);
+    return () => window.clearTimeout(timer);
+  }, [paused]);
+  return state;
+}
 import { ChatShell } from "@/components/chat-shell";
 
 /** "Ask my AI" section: the question opens the existing chat in a dialog that slides in and out. */
@@ -32,12 +61,13 @@ export function AskSection() {
   }
 
   const askRef = useRef<HTMLButtonElement | null>(null);
+  const suggestion = useTypedSuggestion(draft.length > 0);
 
   // Tab takes over the suggested question and jumps to the Ask button, so Enter sends it right away
   function onKey(e: KeyboardEvent<HTMLInputElement>) {
     if (e.key === "Tab" && !e.shiftKey && !draft.trim()) {
       e.preventDefault();
-      setDraft(suggestion);
+      setDraft(suggestion.full);
       askRef.current?.focus();
     }
   }
@@ -56,7 +86,7 @@ export function AskSection() {
       </div>
       <form onSubmit={submit} className="rd-ask-form">
         <label htmlFor="rd-ask-input" className="rd-sr">Your question</label>
-        <input id="rd-ask-input" value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={onKey} placeholder={suggestion} autoComplete="off" />
+        <input id="rd-ask-input" value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={onKey} placeholder={suggestion.shown || " "} autoComplete="off" />
         <button ref={askRef} type="submit" className="rd-btn rd-btn-accent">Ask</button>
       </form>
       <dialog

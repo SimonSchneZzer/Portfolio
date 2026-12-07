@@ -74,14 +74,14 @@ const starterPrompts: StarterPrompt[] = [
 ];
 
 const defaultPlaceholder = "Ask me about my work.";
-const animatedPlaceholderPrompts = [
+export const animatedPlaceholderPrompts = [
   "What strengths do you bring to our team?",
   "Which projects best show your impact?",
   "How do you work with designers and PMs?"
 ];
 // Short enough to fit the input field on phones
-const compactPlaceholderPrompts = ["Your key strengths?", "Your best projects?", "How do you work in teams?"];
-const compactPromptsMedia = "(max-width: 640px)";
+export const compactPlaceholderPrompts = ["Your key strengths?", "Your best projects?", "How do you work in teams?"];
+export const compactPromptsMedia = "(max-width: 640px)";
 const thinkingPhrases = [
   { label: "Thinking", durationMs: 1700 },
   { label: "Reviewing context", durationMs: 2300 },
