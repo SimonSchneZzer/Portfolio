@@ -4,7 +4,8 @@ import "../projects/[slug]/project-page.css";
 import "./legal-page.css";
 
 // Imprint (§ 25 MedienG, small website) and privacy notice (GDPR Art. 13), also for /compass (Curriculum Compass)
-// /vorleser (download page + the app's anonymous weekly count, vorleser/zaehler.py) and /surebet (odds study project).
+// /vorleser (download page + the app's anonymous weekly count, vorleser/zaehler.py), /surebet (odds study project) and
+// /playlist-transfer (Apple Music → Spotify, repo playlist-transfer: Spotify login, session only in server memory).
 // Keep this in sync with what the site really does: visit counter (components/visit-counter.tsx, GoatCounter on the
 // home server), access logs (Caddy, masked IPs), chat (apps/api, Cloudflare Workers AI) and sessionStorage (Vorleser toast).
 export const metadata: Metadata = {
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 const contactEmail = "simon@schnetzer.at";
-const lastUpdated = "18 November 2026";
+const lastUpdated = "7 December 2026";
 
 export default function LegalPage() {
   return (
@@ -148,6 +149,35 @@ export default function LegalPage() {
             sending: page address, data date, browser, language and window size). To prevent accidental repeat
             messages, your browser&apos;s local storage keeps only the times of the messages you sent in the last hour.
             Legal basis: your request (Art. 6(1)(b) GDPR).
+          </p>
+
+          <h2>Playlist Transfer</h2>
+          <p>
+            <a href="/playlist-transfer/">Playlist Transfer</a> copies an Apple Music playlist to Spotify. If you paste a
+            link, my server loads that public playlist page from Apple Music and reads title, artist, album and length of
+            the songs; your browser does not contact Apple for this. If you choose a file exported from the Music app, it is
+            read only in your browser and not uploaded. To find the songs on Spotify, my server sends title, artist,
+            album and length to the Spotify Web API (Spotify AB, Sweden). Cover images are loaded by your browser directly
+            from Apple&apos;s and Spotify&apos;s image servers, which receive your IP address like any web server. The
+            playlist and the matches stay in your browser tab (session storage) and are gone when you close it.
+          </p>
+          <p>
+            Creating the playlist requires signing in with Spotify. You allow the app to create and change playlists in
+            your account; it creates one private playlist and nothing else. My server then holds the access token
+            Spotify issues, your Spotify user ID, display name and country only in its working memory for your session
+            (deleted after two hours without use, when you sign out, or when the server restarts) – nothing is written to
+            disk. Two technically necessary cookies are used: one for the session and one that protects the sign-in for
+            ten minutes. The server counts per day how many playlists were read, matched and transferred, without songs,
+            names or account data. Legal basis: your request (Art. 6(1)(b) GDPR).
+          </p>
+          <p>
+            Spotify only lets a few approved accounts use apps like this. If you request access via &ldquo;Zugang
+            anfragen&rdquo; (request access), your message and the e-mail address of your Spotify account reach me through
+            Web3Forms as described for Curriculum Compass above; I enter the address in Spotify&apos;s developer dashboard
+            to approve you, and remove both when you no longer need access. &ldquo;Fehler melden&rdquo; and &ldquo;Idee
+            vorschlagen&rdquo; work the same way (technical details shown before sending: step, number of songs, whether
+            Spotify is connected, browser, language and window size); your browser&apos;s local storage keeps only the
+            times of messages you sent in the last hour. Legal basis: your request (Art. 6(1)(b) GDPR).
           </p>
 
           <h2>Links to other websites</h2>
