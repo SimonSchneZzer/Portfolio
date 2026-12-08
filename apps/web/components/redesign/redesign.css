@@ -52,17 +52,17 @@ html:has(.rd) { background: #0A0A0C; scroll-behavior: smooth; }
 .rd-stage { flex: 1 1 440px; height: clamp(340px, 42vw, 560px); perspective: 1600px; position: relative; }
 .rd-stack { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(52deg) rotateZ(-30deg);
   animation: rd-stack 1.5s var(--ease) .2s both; }
-.rd-stack img { position: absolute; left: var(--x, 4%); top: var(--y, 24%); width: 92%; border-radius: 14px; transform: translateZ(var(--z));
+.rd-stack img { position: absolute; left: var(--x, 4%); top: var(--y, 24%); width: 92%; border-radius: 14px; transform: translateY(0);
   box-shadow: 0 40px 80px #000; transition: transform .9s var(--ease); }
 .rd-stack img.is-front { outline: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); }
 /* lift on hover only with a real mouse and only when the stack sits beside the text */
 @media (hover: hover) and (pointer: fine) and (min-width: 1101px) {
-  .rd-stage:hover .rd-stack img { transform: translateZ(calc(var(--z) * 1.15)); }
+  .rd-stage:hover .rd-stack img { transform: translateY(calc(var(--z) * -.1)); }
 }
 /* stacked under the text: keep it a calm, centred picture instead of a full-width slab */
 @media (max-width: 1100px) {
   .rd-stage { flex-basis: 100%; max-width: 560px; height: clamp(260px, 46vw, 400px); margin: 0 auto; }
-  .rd-stack { inset: 0 8%; }
+  .rd-stack { inset: 0 2% 0 16%; }
   .rd-stack img { width: 76%; }
 }
 
@@ -156,7 +156,7 @@ html:has(.rd) { background: #0A0A0C; scroll-behavior: smooth; }
   .rd .rd-btn-light { padding: 0 18px; }
   .rd-hero { padding-bottom: 40px; }
   .rd-stage { flex-basis: 100%; height: 280px; margin: -24px 0 -60px; }
-  .rd-stack { inset: 0 6%; }
+  .rd-stack { inset: 0 -4% 0 18%; }
   .rd-stack img { width: 76%; }
   .rd-portrait { max-width: 260px; }
   .rd-ask-form .rd-btn { padding: 0 20px; }
