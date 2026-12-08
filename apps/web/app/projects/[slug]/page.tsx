@@ -81,13 +81,13 @@ export default async function ProjectPage({ params }: { params: Params }) {
         <TLink href="/#work" className="rd-back">← All work</TLink>
 
         <header className="rd-project-head">
-          <div className="rd-project-title">
-            <p className="rd-kicker">{study.period}</p>
-            <h1 style={{ viewTransitionName: `title-${study.slug}` }}>{study.title}</h1>
-            <p className="rd-lead">{study.tagline}</p>
-          </div>
-          <div className="rd-project-meta">
+          <div className="rd-project-id">
             <span className="rd-project-logo"><ProjectLogo name={study.logo} /></span>
+            <p className="rd-kicker">{study.period}</p>
+          </div>
+          <h1 style={{ viewTransitionName: `title-${study.slug}` }}>{study.title}</h1>
+          <p className="rd-lead">{study.tagline}</p>
+          <div className="rd-project-meta">
             <p><span>My role</span>{study.role}</p>
             <div className="rd-project-links">
               {study.links.map((link, i) => {
@@ -110,14 +110,32 @@ export default async function ProjectPage({ params }: { params: Params }) {
           </div>
         </header>
 
-        <figure className="rd-project-shot">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={shot(study)} alt={study.image.alt} width={1440} height={900} style={{ viewTransitionName: `shot-${study.slug}` }} />
-        </figure>
+        {/* Mobile first: three phone screens – a row on wide screens, a swipeable strip on phones */}
+        <div className="rd-phones" role="list" aria-label={`${study.title} on a phone`}>
+          {study.mobile.map((m, i) => (
+            <figure key={m.src} className="rd-phone" role="listitem">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={m.src}
+                alt={m.alt}
+                width={390}
+                height={844}
+                loading={i === 0 ? "eager" : "lazy"}
+                style={i === 0 ? { viewTransitionName: `shot-${study.slug}` } : undefined}
+              />
+            </figure>
+          ))}
+        </div>
 
         <div className="rd-project-intro rd-reveal">
           {study.intro.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         </div>
+
+        <figure className="rd-project-shot rd-reveal">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={shot(study)} alt={study.image.alt} width={1440} height={900} loading="lazy" />
+          <figcaption>On a larger screen</figcaption>
+        </figure>
 
         {study.sections.map((section) => (
           <section key={section.heading} className="rd-project-section rd-reveal">

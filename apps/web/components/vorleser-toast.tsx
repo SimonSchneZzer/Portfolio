@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { TLink as Link } from "@/components/redesign/transition";
 import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { ProjectLogo } from "@/components/brand-icons";
 import "./vorleser-toast.css";
@@ -34,8 +34,8 @@ export function VorleserToast() {
   }, []);
 
   // Show once per session, after the page has settled – but never on top of the chat:
-  // while the full-screen chat is open on phones (body.chat-mobile-open) the toast waits,
-  // and it slides away as soon as the chat opens or someone starts typing in it.
+  // while the chat dialog is open the toast waits,
+  // and it slides away as soon as the chat opens or someone starts typing a question.
   useEffect(() => {
     let alreadySeen = false;
 
@@ -51,7 +51,7 @@ export function VorleserToast() {
 
     let timeoutId: number | undefined;
     let shown = false;
-    const isChatOpen = () => document.body.classList.contains("chat-mobile-open");
+    const isChatOpen = () => document.body.classList.contains("chat-mobile-open") || !!document.querySelector(".rd-chat-dialog[open]");
 
     const schedule = () => {
       window.clearTimeout(timeoutId);
@@ -77,8 +77,13 @@ export function VorleserToast() {
       }, showDelayMs);
     };
 
+    let wasOpen = isChatOpen();
     const observer = new MutationObserver(() => {
-      if (isChatOpen()) {
+      // other class changes on the page (scroll reveals) must not restart the countdown
+      const open = isChatOpen();
+      if (open === wasOpen) return;
+      wasOpen = open;
+      if (open) {
         window.clearTimeout(timeoutId);
 
         if (shown) {
@@ -90,12 +95,12 @@ export function VorleserToast() {
     });
 
     const onChatFocus = (event: FocusEvent) => {
-      if (shown && (event.target as HTMLElement | null)?.closest?.(".chat-panel")) {
+      if (shown && (event.target as HTMLElement | null)?.closest?.(".chat-panel, .rd-ask")) {
         dismiss("left");
       }
     };
 
-    observer.observe(document.body, { attributes: true, attributeFilter: ["class"] });
+    observer.observe(document.body, { attributes: true, subtree: true, attributeFilter: ["class", "open"] });
     document.addEventListener("focusin", onChatFocus);
     schedule();
 
@@ -229,7 +234,7 @@ export function VorleserToast() {
   return (
     <div className="vorleser-toast-region" role="region" aria-label="New projects">
       <div
-        className={`vorleser-toast surface${phase === "leaving" ? ` is-leaving to-${exitDirection}` : ""}`}
+        className={`vorleser-toast${phase === "leaving" ? ` is-leaving to-${exitDirection}` : ""}`}
         style={style}
         role="status"
         aria-live="polite"
@@ -246,10 +251,6 @@ export function VorleserToast() {
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
       >
-        <div className="vorleser-toast-glow" aria-hidden="true" />
-        {/* the same light, mirrored diagonally to the bottom left, in Spotify green */}
-        <div className="vorleser-toast-glow np-glow-spot" aria-hidden="true" />
-
         <p className="vorleser-toast-kicker np-kicker">New projects</p>
 
         {/* Two projects, split by a thin diagonal line: Vorleser left-aligned, Playlist Transfer right-aligned */}

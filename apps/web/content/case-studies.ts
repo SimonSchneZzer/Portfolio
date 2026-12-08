@@ -17,6 +17,8 @@ export interface CaseStudy {
   tagline: string;
   /** src = light mode, darkSrc = dark mode (the site follows the system setting) */
   image: { src: string; darkSrc?: string; alt: string };
+  /** Three phone screenshots (390 × 844 @2x, dark) for the top of the case study – mobile first */
+  mobile: { src: string; alt: string }[];
   links: { label: string; href: string; icon: LinkIconKind }[];
   intro: string[];
   sections: { heading: string; items: string[] }[];
@@ -30,7 +32,7 @@ export const caseStudies: CaseStudy[] = [
     slug: "vorleser",
     title: "Vorleser",
     logo: "vorleser",
-    updated: "2026-11-18",
+    updated: "2026-12-08",
     seoTitle: "Vorleser – open-source read-aloud app",
     description:
       "Free, open-source desktop app for macOS and Windows that turns any text into an audiobook, with natural voices and optional local AI voice cloning.",
@@ -38,6 +40,11 @@ export const caseStudies: CaseStudy[] = [
     period: "Since 11/2026 · version 3",
     tagline: "Turns any text into an audiobook – free, without an account.",
     image: { src: "/images/projects/vorleser.jpg", darkSrc: "/images/projects/vorleser-dark.jpg", alt: "Download page of the Vorleser app with the app icon and download buttons for macOS and Windows" },
+    mobile: [
+      { src: "/images/projects/mobile/vorleser-1.jpg", alt: "The Vorleser download page on a phone: app icon, tagline and the download button for Mac" },
+      { src: "/images/projects/mobile/vorleser-2.jpg", alt: "What Vorleser does: formats, natural voices, chapter menu, export and your own voice" },
+      { src: "/images/projects/mobile/vorleser-3.jpg", alt: "Three illustrated steps for installing Vorleser on a Mac" }
+    ],
     links: [
       { label: "Download page", href: "https://simon.schnetzer.at/vorleser/", icon: "download" },
       { label: "Source code on GitHub", href: "https://github.com/SimonSchneZzer/vorleser", icon: "github" }
@@ -77,7 +84,7 @@ export const caseStudies: CaseStudy[] = [
     slug: "progressa",
     title: "Progressa",
     logo: "progressa",
-    updated: "2026-11-18",
+    updated: "2026-12-08",
     seoTitle: "Progressa – real-time Kanban with AI coach",
     description:
       "Real-time Kanban app with planning poker, an AI coach and XP rewards, built by a five-person FH Salzburg team led by Simon Schnetzer as Scrum Master.",
@@ -85,6 +92,11 @@ export const caseStudies: CaseStudy[] = [
     period: "2026 · FH Salzburg · team of 5",
     tagline: "Real-time Kanban boards, planning poker, an AI coach and XP rewards.",
     image: { src: "/images/projects/progressa.jpg", darkSrc: "/images/projects/progressa-dark.jpg", alt: "Landing page of Progressa with the headline and a preview of the Kanban board" },
+    mobile: [
+      { src: "/images/projects/mobile/progressa-1.jpg", alt: "Progressa's landing page on a phone with the headline and the launch sign-up" },
+      { src: "/images/projects/mobile/progressa-2.jpg", alt: "The Kanban board section: live cursors, team presence and drag & drop" },
+      { src: "/images/projects/mobile/progressa-3.jpg", alt: "The AI coach suggesting next steps like breaking a task into smaller ones" }
+    ],
     links: [
       { label: "Open Progressa", href: "https://app.progressa.team/", icon: "app" },
       { label: "FH Salzburg project page", href: "https://portfolio.fh-salzburg.ac.at/projects/2026-progressa", icon: "school" }
@@ -119,7 +131,7 @@ export const caseStudies: CaseStudy[] = [
     slug: "curriculum-compass",
     title: "Curriculum Compass",
     logo: "compass",
-    updated: "2026-11-18",
+    updated: "2026-12-08",
     seoTitle: "Curriculum Compass – FH Salzburg curricula",
     description:
       "Unofficial overview of all 39 FH Salzburg degree programmes by Simon Schnetzer: pick your major and electives and see every semester with ECTS and SWS.",
@@ -127,6 +139,11 @@ export const caseStudies: CaseStudy[] = [
     period: "2026",
     tagline: "Every FH Salzburg curriculum, tailored to your major – in one calm overview.",
     image: { src: "/images/projects/compass.jpg", darkSrc: "/images/projects/compass-dark.jpg", alt: "Curriculum Compass showing the MultiMediaArt master with the Producing specialisation, semester totals and courses" },
+    mobile: [
+      { src: "/images/projects/mobile/curriculum-compass-1.jpg", alt: "Curriculum Compass on a phone: pick your department at FH Salzburg" },
+      { src: "/images/projects/mobile/curriculum-compass-2.jpg", alt: "The MultiMediaArt master with the Producing specialisation chosen and semester 1 with 30 ECTS" },
+      { src: "/images/projects/mobile/curriculum-compass-3.jpg", alt: "The courses of a semester, split into the specialisation and courses for everyone" }
+    ],
     links: [
       { label: "Open Curriculum Compass", href: "/compass/", icon: "app" },
       { label: "Source code on GitHub", href: "https://github.com/SimonSchneZzer/curriculum-compass", icon: "github" }
@@ -164,7 +181,7 @@ export const caseStudies: CaseStudy[] = [
     slug: "surebet",
     title: "Surebet",
     logo: "surebet",
-    updated: "2026-12-07",
+    updated: "2026-12-08",
     seoTitle: "Surebet – arbitrage scanner on odds APIs",
     description:
       "Study project by Simon Schnetzer: odds from several official APIs, matched across sources, arbitrage found automatically and calculated after fees.",
@@ -172,6 +189,11 @@ export const caseStudies: CaseStudy[] = [
     period: "2026",
     tagline: "Odds from several sources, one honest calculation – and a clear line on what may be shown publicly.",
     image: { src: "/images/projects/surebet.jpg", darkSrc: "/images/projects/surebet-dark.jpg", alt: "The Surebet page with open arbitrage opportunities, the best odds per outcome and the profit in percent" },
+    mobile: [
+      { src: "/images/projects/mobile/surebet-1.jpg", alt: "Surebet on a phone: current surebets, games watched and bookmakers" },
+      { src: "/images/projects/mobile/surebet-2.jpg", alt: "An open surebet with the best odds per outcome and the Calculate button" },
+      { src: "/images/projects/mobile/surebet-3.jpg", alt: "History of found surebets with profit and how long each lasted" }
+    ],
     links: [{ label: "Open Surebet", href: "/surebet/", icon: "app" }],
     intro: [
       "When bookmakers disagree enough about a game, you can bet on every outcome and still win whatever happens – a surebet. They are rare and usually last only minutes, so finding them is a data problem.",
@@ -213,7 +235,7 @@ export const caseStudies: CaseStudy[] = [
     slug: "playlist-transfer",
     title: "Playlist Transfer",
     logo: "playlist",
-    updated: "2026-12-07",
+    updated: "2026-12-08",
     seoTitle: "Playlist Transfer – Apple Music to Spotify",
     description:
       "Own project by Simon Schnetzer: move an Apple Music playlist to Spotify, check every match and save it privately in your own Spotify account.",
@@ -221,6 +243,11 @@ export const caseStudies: CaseStudy[] = [
     period: "2026",
     tagline: "Paste a link, check the matches, and the playlist is in your own Spotify – nothing more to read than you need.",
     image: { src: "/images/projects/playlist-transfer.jpg", alt: "Playlist Transfer with Apple Music's Today's Hits: every track next to its Spotify match, 100 of 100 found" },
+    mobile: [
+      { src: "/images/projects/mobile/playlist-transfer-1.jpg", alt: "Playlist Transfer on a phone: paste an Apple Music link or pick a file" },
+      { src: "/images/projects/mobile/playlist-transfer-2.jpg", alt: "Review list of Apple Music’s Today’s Hits: every track next to its Spotify match, 100 of 100 found" },
+      { src: "/images/projects/mobile/playlist-transfer-3.jpg", alt: "More tracks with their Spotify matches, each one selectable" }
+    ],
     links: [
       { label: "Open Playlist Transfer", href: "/playlist-transfer/", icon: "app" },
       { label: "Source code on GitHub", href: "https://github.com/SimonSchneZzer/playlist-transfer", icon: "github" }
@@ -264,14 +291,19 @@ export const caseStudies: CaseStudy[] = [
     slug: "portfolio-chatbot",
     title: "Portfolio with AI chatbot",
     logo: "chatbot",
-    updated: "2026-11-18",
+    updated: "2026-12-08",
     seoTitle: "Portfolio with an AI chatbot (Next.js)",
     description:
       "How Simon Schnetzer built his portfolio with an AI chat: Next.js, Fastify, a curated knowledge base with guardrails and Cloudflare Workers AI.",
     role: "Concept, prompt engineering and fullstack development",
     period: "2026",
     tagline: "A portfolio you can talk to – grounded in a curated knowledge base.",
-    image: { src: "/images/projects/chatbot.jpg", darkSrc: "/images/projects/chatbot-dark.jpg", alt: "The portfolio page of Simon Schnetzer with the chat panel answering a question" },
+    image: { src: "/images/projects/chatbot.jpg", alt: "The portfolio of Simon Schnetzer with the chat open, answering a question about the Vorleser app" },
+    mobile: [
+      { src: "/images/projects/mobile/portfolio-chatbot-1.jpg", alt: "The portfolio home on a phone with the headline and the 3D project stack" },
+      { src: "/images/projects/mobile/portfolio-chatbot-2.jpg", alt: "The chat answering “What is the Vorleser app?”" },
+      { src: "/images/projects/mobile/portfolio-chatbot-3.jpg", alt: "A case study page on a phone with logo, role and links" }
+    ],
     links: [
       { label: "Try the chat", href: "/#chat", icon: "chat" },
       { label: "Source code on GitHub", href: "https://github.com/SimonSchneZzer/Portfolio", icon: "github" }
