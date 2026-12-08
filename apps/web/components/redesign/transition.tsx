@@ -10,12 +10,34 @@ import { useEffect, type ComponentProps, type MouseEvent } from "react";
 
 let finish: (() => void) | null = null;
 
+type HashWindow = Window & { __rdHash?: string };
+
+/** Inline script (runs while the HTML is parsed): holds back the hash so the browser doesn't jump to it. */
+export const HOLD_HASH =
+  "if(location.hash.length>1&&!matchMedia('(prefers-reduced-motion: reduce)').matches){window.__rdHash=location.hash;history.replaceState(history.state,'',location.pathname+location.search)}";
+
+/** Glides to a held-back hash (shared link or link from another page) and puts it back into the address. */
+function glideToHeldHash(delay: number) {
+  const w = window as HashWindow;
+  const hash = w.__rdHash;
+  if (!hash) return;
+  w.__rdHash = undefined;
+  setTimeout(() => {
+    const el = document.getElementById(decodeURIComponent(hash.slice(1)));
+    el?.scrollIntoView({ behavior: "smooth", block: "start" });
+    history.replaceState(history.state, "", location.pathname + location.search + hash);
+  }, delay);
+}
+
 /** Resolves the pending transition once the new route has rendered. Mounted once in the shell. */
 export function RouteWatcher() {
   const pathname = usePathname();
   useEffect(() => {
+    const transitioning = finish !== null;
     finish?.();
     finish = null;
+    // after a page transition wait until the new page has faded in; on first load just let it settle
+    glideToHeldHash(transitioning ? 700 : 350);
   }, [pathname]);
   return null;
 }
@@ -43,13 +65,15 @@ export function TLink({ href, onClick, ...rest }: ComponentProps<typeof Link> & 
     }
     if (!doc.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     e.preventDefault();
+    // Link into a section of another page (e.g. /#ask): arrive at the top, then glide down instead of jumping
+    if (target.hash) (window as HashWindow).__rdHash = target.hash;
     // Only the clicked project's screenshot and title travel to the new page
     e.currentTarget.querySelectorAll<HTMLElement>("[data-vt]").forEach((el) => { el.style.viewTransitionName = el.dataset.vt!; });
     doc.startViewTransition(
       () =>
         new Promise<void>((resolve) => {
           finish = resolve;
-          router.push(href, { scroll: !target.hash });
+          router.push(target.hash ? target.pathname + target.search : href, { scroll: true });
           setTimeout(() => { if (finish === resolve) { finish = null; resolve(); } }, 1500); // never hang
         })
     );

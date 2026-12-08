@@ -3,7 +3,7 @@ import { Inter, Space_Grotesk } from "next/font/google";
 import { Nav } from "./nav";
 import { Footer } from "./footer";
 import { Reveal } from "./reveal";
-import { RouteWatcher } from "./transition";
+import { HOLD_HASH, RouteWatcher } from "./transition";
 import { FeedbackDialog } from "./feedback";
 import "./redesign.css";
 
@@ -14,6 +14,9 @@ const body = Inter({ subsets: ["latin"], variable: "--rd-body" });
 export function Shell({ children }: { children: ReactNode }) {
   return (
     <div className={`rd ${display.variable} ${body.variable}`}>
+      {/* A shared link like /#about would make the browser jump while the page loads. Take the hash off before the
+          section is parsed; RouteWatcher glides there once the page has settled and puts the hash back. */}
+      <script dangerouslySetInnerHTML={{ __html: HOLD_HASH }} />
       <div className="rd-wrap">
         <Nav />
         <main className="rd-main">{children}</main>
