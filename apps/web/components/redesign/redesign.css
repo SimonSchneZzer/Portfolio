@@ -55,7 +55,16 @@ html:has(.rd) { background: #0A0A0C; scroll-behavior: smooth; }
 .rd-stack img { position: absolute; left: var(--x, 4%); top: var(--y, 24%); width: 92%; border-radius: 14px; transform: translateZ(var(--z));
   box-shadow: 0 40px 80px #000; transition: transform .9s var(--ease); }
 .rd-stack img.is-front { outline: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); }
-.rd-stage:hover .rd-stack img { transform: translateZ(calc(var(--z) * 1.35)); }
+/* lift on hover only with a real mouse and only when the stack sits beside the text */
+@media (hover: hover) and (pointer: fine) and (min-width: 1101px) {
+  .rd-stage:hover .rd-stack img { transform: translateZ(calc(var(--z) * 1.15)); }
+}
+/* stacked under the text: keep it a calm, centred picture instead of a full-width slab */
+@media (max-width: 1100px) {
+  .rd-stage { flex-basis: 100%; max-width: 560px; height: clamp(260px, 46vw, 400px); margin: 0 auto; }
+  .rd-stack { inset: 0 8%; }
+  .rd-stack img { width: 76%; }
+}
 
 /* Sections */
 .rd-section { padding-bottom: clamp(88px, 12vw, 140px); }
