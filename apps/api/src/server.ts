@@ -83,25 +83,51 @@ function takeDailyAnswer() {
   return true;
 }
 
-/** One ntfy message per day when the limit is hit (schema: Projekt · Stichwort – Detail, see ~/Projects/CLAUDE.md). */
+/** One warning per day when the limit is hit: Vega push first, ntfy as fallback (schema: Projekt · Stichwort – Detail, see ~/Projects/CLAUDE.md). */
 function warnDailyLimit() {
-  if (load.warned || !config.ntfyTopic) {
+  if (load.warned) {
     return;
   }
 
   load.warned = true;
-  fetch("https://ntfy.sh/", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      topic: config.ntfyTopic,
-      title: "Portfolio · Warnung – Chat-Tageslimit erreicht",
-      message: `Der Chat hat heute ${config.dailyAnswerLimit} Antworten gegeben und antwortet bis Mitternacht (UTC) nur noch mit einem Hinweis. Ungewöhnlich viel – eventuell Missbrauch.`,
-      tags: ["briefcase", "warning"],
-      priority: 4,
-      click: "http://homeserver/dashboard/#/portfolio"
-    })
-  }).catch(() => undefined);
+  const title = "Portfolio · Warnung – Chat-Tageslimit erreicht";
+  const message = `Der Chat hat heute ${config.dailyAnswerLimit} Antworten gegeben und antwortet bis Mitternacht (UTC) nur noch mit einem Hinweis. Ungewöhnlich viel – eventuell Missbrauch.`;
+  void pushToVega(title, message).then((delivered) => {
+    if (delivered || !config.ntfyTopic) {
+      return;
+    }
+    fetch("https://ntfy.sh/", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        topic: config.ntfyTopic,
+        title,
+        message,
+        tags: ["briefcase", "warning"],
+        priority: 4,
+        click: "http://192.168.8.50/dashboard/#/portfolio"
+      })
+    }).catch(() => undefined);
+  });
+}
+
+async function pushToVega(title: string, message: string): Promise<boolean> {
+  if (!config.vegaPushTokenFile) {
+    return false;
+  }
+  try {
+    const token = (await readFile(config.vegaPushTokenFile, "utf8")).trim();
+    const response = await fetch(config.vegaPushUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      signal: AbortSignal.timeout(10_000),
+      body: JSON.stringify({ token, title: `💼⚠️ ${title}`, body: message, url: "/#/server", tag: "portfolio-warnung", urgent: true })
+    });
+    const result = (await response.json()) as { sent?: number };
+    return (result.sent ?? 0) > 0;
+  } catch {
+    return false;
+  }
 }
 
 const busyReply = {
