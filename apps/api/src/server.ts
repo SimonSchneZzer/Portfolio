@@ -130,7 +130,7 @@ function warnDailyLimit() {
         message,
         tags: ["briefcase", "warning"],
         priority: 4,
-        click: "http://192.168.8.50/dashboard/#/portfolio"
+        click: "https://simon.schnetzer.at/"
       })
     }).catch(() => undefined);
   });
