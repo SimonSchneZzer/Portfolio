@@ -26,8 +26,11 @@ services:
       SYSTEM_PROMPT_PATH: /app/knowledge/system-prompt.md
       # Web push to Vega (main channel for warnings; ntfy stays as fallback)
       VEGA_PUSH_TOKEN_FILE: /run/vega-push-token
+      # Today's answer count (outside the repo clone; the dashboard shows it as AI quota)
+      USAGE_FILE: /data/usage.json
     volumes:
       - ${HOME}/vega/data/push-token:/run/vega-push-token:ro
+      - ${HOME}/portfolio-data:/data
     restart: unless-stopped
     logging:
       driver: json-file

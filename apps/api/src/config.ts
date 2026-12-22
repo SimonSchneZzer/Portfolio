@@ -45,6 +45,8 @@ export const config = {
   // Optional: Web push to the private Vega app (main channel; ntfy is the fallback). Token file mounted read-only.
   vegaPushUrl: process.env.VEGA_PUSH_URL ?? "http://vega-web:8080/api/push/send",
   vegaPushTokenFile: process.env.VEGA_PUSH_TOKEN_FILE ?? "",
+  // Optional: file for today's answer count (survives restarts; read by the homeserver dashboard).
+  usageFile: process.env.USAGE_FILE ?? "",
   allowedOrigins: (process.env.ALLOWED_ORIGINS ?? "http://localhost:3000,http://127.0.0.1:3000")
     .split(",")
     .map((origin) => origin.trim())

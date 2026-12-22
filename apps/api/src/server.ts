@@ -1,4 +1,5 @@
-import { readFile } from "node:fs/promises";
+import { readFileSync } from "node:fs";
+import { readFile, writeFile } from "node:fs/promises";
 import Fastify from "fastify";
 import cors from "@fastify/cors";
 import { z } from "zod";
@@ -67,12 +68,35 @@ function today() {
   return new Date().toISOString().slice(0, 10);
 }
 
+// Optional: keep today's answer count in a file (server only), so restarts don't reset the limit and the
+// homeserver dashboard can show the usage of the AI quota. Format: {"day":"YYYY-MM-DD","answers":n,"limit":n}
+if (config.usageFile) {
+  try {
+    const saved = JSON.parse(readFileSync(config.usageFile, "utf8")) as { day?: string; answers?: number };
+    if (saved.day === today() && typeof saved.answers === "number") {
+      load.day = saved.day;
+      load.answers = saved.answers;
+    }
+  } catch {
+    // no file yet
+  }
+}
+
+function saveUsage() {
+  if (!config.usageFile) {
+    return;
+  }
+  const data = { day: load.day, answers: load.answers, limit: config.dailyAnswerLimit };
+  void writeFile(config.usageFile, JSON.stringify(data)).catch(() => undefined);
+}
+
 /** Counts one answer for today; false once the daily limit is reached. */
 function takeDailyAnswer() {
   if (load.day !== today()) {
     load.day = today();
     load.answers = 0;
     load.warned = false;
+    saveUsage();
   }
 
   if (load.answers >= config.dailyAnswerLimit) {
@@ -80,6 +104,7 @@ function takeDailyAnswer() {
   }
 
   load.answers += 1;
+  saveUsage();
   return true;
 }
 
