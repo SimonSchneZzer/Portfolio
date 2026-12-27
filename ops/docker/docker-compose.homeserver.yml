@@ -24,7 +24,7 @@ services:
       ALLOWED_ORIGINS: https://simon.schnetzer.at,http://simon.schnetzer.at,http://192.168.8.50
       KB_INDEX_PATH: /app/data/kb-index.json
       SYSTEM_PROMPT_PATH: /app/knowledge/system-prompt.md
-      # Web push to Vega (main channel for warnings; ntfy stays as fallback)
+      # Web push to Vega (warnings)
       VEGA_PUSH_TOKEN_FILE: /run/vega-push-token
       # Today's answer count (outside the repo clone; the dashboard shows it as AI quota)
       USAGE_FILE: /data/usage.json

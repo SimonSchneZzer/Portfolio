@@ -40,9 +40,7 @@ export const config = {
   maxConcurrentAnswers: readNumber(process.env.MAX_CONCURRENT_ANSWERS, 10),
   maxConcurrentOllama: readNumber(process.env.MAX_CONCURRENT_OLLAMA, 2),
   dailyAnswerLimit: readNumber(process.env.DAILY_ANSWER_LIMIT, 400),
-  // Optional: ntfy topic for a warning when the daily limit is reached (set only on the server).
-  ntfyTopic: process.env.NTFY_TOPIC ?? "",
-  // Optional: Web push to the private Vega app (main channel; ntfy is the fallback). Token file mounted read-only.
+  // Optional: Web push to the private Vega app for a warning when the daily limit is reached. Token file mounted read-only.
   vegaPushUrl: process.env.VEGA_PUSH_URL ?? "http://vega-web:8080/api/push/send",
   vegaPushTokenFile: process.env.VEGA_PUSH_TOKEN_FILE ?? "",
   // Optional: file for today's answer count (survives restarts; read by the homeserver dashboard).

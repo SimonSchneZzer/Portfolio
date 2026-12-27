@@ -108,7 +108,7 @@ function takeDailyAnswer() {
   return true;
 }
 
-/** One warning per day when the limit is hit: Vega push first, ntfy as fallback (schema: Projekt · Stichwort – Detail, see ~/Projects/CLAUDE.md). */
+/** One warning per day when the limit is hit: push to Vega (schema: Projekt · Stichwort – Detail, see ~/Projects/CLAUDE.md). */
 function warnDailyLimit() {
   if (load.warned) {
     return;
@@ -117,23 +117,7 @@ function warnDailyLimit() {
   load.warned = true;
   const title = "Portfolio · Warnung – Chat-Tageslimit erreicht";
   const message = `Der Chat hat heute ${config.dailyAnswerLimit} Antworten gegeben und antwortet bis Mitternacht (UTC) nur noch mit einem Hinweis. Ungewöhnlich viel – eventuell Missbrauch.`;
-  void pushToVega(title, message).then((delivered) => {
-    if (delivered || !config.ntfyTopic) {
-      return;
-    }
-    fetch("https://ntfy.sh/", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        topic: config.ntfyTopic,
-        title,
-        message,
-        tags: ["briefcase", "warning"],
-        priority: 4,
-        click: "https://simon.schnetzer.at/"
-      })
-    }).catch(() => undefined);
-  });
+  void pushToVega(title, message);
 }
 
 async function pushToVega(title: string, message: string): Promise<boolean> {
