@@ -213,7 +213,7 @@ export const caseStudies: CaseStudy[] = [
         heading: "From three drafts to one",
         items: [
           "I built three complete drafts with different ideas instead of discussing one, and we chose together",
-          "The first draft became the base, and the fold-out history came over from the third",
+          "We removed elements from the different designs and combined what was left into one",
           "The familiar sections stayed: home, facilities, location, history and contact",
           "The house is usually full in winter, so pictures, texts and dates lead with summer"
         ]
