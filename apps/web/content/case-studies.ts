@@ -131,10 +131,10 @@ export const caseStudies: CaseStudy[] = [
     slug: "curriculum-compass",
     title: "Curriculum Compass",
     logo: "compass",
-    updated: "2026-12-08",
+    updated: "2026-12-28",
     seoTitle: "Curriculum Compass – FH Salzburg curricula",
     description:
-      "Unofficial overview of all 39 FH Salzburg degree programmes by Simon Schnetzer: pick your major and electives and see every semester with ECTS and SWS.",
+      "Unofficial overview of all 41 FH Salzburg degree programmes by Simon Schnetzer: pick your major and electives and see every semester with ECTS and SWS.",
     role: "Concept, data pipeline, design and development",
     period: "2026",
     tagline: "Every FH Salzburg curriculum, tailored to your major – in one calm overview.",
@@ -150,7 +150,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     intro: [
       "The official curriculum pages list every course of every major in one long table. Curriculum Compass turns them into a view of your own studies: choose your major or specialisation, pick your electives, and see what you take each semester.",
-      "It covers 39 degree programmes in all six departments of FH Salzburg, in English and German, and works offline. It is unofficial; where it differs from the study regulations, the regulations apply."
+      "It covers 41 degree programmes in all six departments of FH Salzburg, in English and German, and works offline. It is unofficial; where it differs from the study regulations, the regulations apply."
     ],
     sections: [
       {

@@ -49,7 +49,7 @@ Links: https://simon.schnetzer.at/compass/, https://simon.schnetzer.at/projects/
 
 An unofficial overview of the curricula of FH Salzburg that Simon built on his own, from the data to the interface.
 
-- covers 39 degree programmes in all six departments of FH Salzburg
+- covers 41 degree programmes in all six departments of FH Salzburg
 - students pick their major or specialisation and their electives and see what they take each semester, with ECTS and SWS totals and an estimate of the weekly workload
 - course content and learning outcomes in tooltips, search across all programmes and courses (also by short names like MMA or CIS)
 - choices are saved in the browser, share links carry the picked electives, works offline, interface in English and German
