@@ -71,7 +71,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
       }
     ]
   };
-  const otherStudies = caseStudies.filter((other) => other.slug !== study.slug);
+  const otherStudies = caseStudies.filter((other) => other.slug !== study.slug && !other.unlisted);
   const shot = (s: typeof study) => s.image.darkSrc ?? s.image.src;
 
   return (
@@ -89,7 +89,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
           <p className="rd-lead">{study.tagline}</p>
           <div className="rd-project-meta">
             <p><span>My role</span>{study.role}</p>
-            <div className="rd-project-links">
+            {study.links.length > 0 ? <div className="rd-project-links">
               {study.links.map((link, i) => {
                 const external = link.href.startsWith("http");
                 return (
@@ -106,7 +106,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
                   </a>
                 );
               })}
-            </div>
+            </div> : null}
           </div>
         </header>
 
@@ -137,6 +137,14 @@ export default async function ProjectPage({ params }: { params: Params }) {
           <figcaption>On a larger screen</figcaption>
         </figure>
 
+        {study.before ? (
+          <figure className="rd-project-shot rd-project-before rd-reveal">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={study.before.src} alt={study.before.alt} width={study.before.width} height={study.before.height} loading="lazy" />
+            <figcaption>{study.before.caption}</figcaption>
+          </figure>
+        ) : null}
+
         {study.sections.map((section) => (
           <section key={section.heading} className="rd-project-section rd-reveal">
             <h2>{section.heading}</h2>
@@ -149,6 +157,14 @@ export default async function ProjectPage({ params }: { params: Params }) {
           <ul className="rd-chips">{study.stack.map((tech) => <li key={tech}>{tech}</li>)}</ul>
         </section>
       </article>
+
+      <section className="rd-ask rd-reveal">
+        <div>
+          <h2>Questions about {study.title}?</h2>
+          <p>Ask my AI – it knows my projects in detail.</p>
+        </div>
+        <TLink href="/#ask" className="rd-btn rd-btn-accent">Ask my AI →</TLink>
+      </section>
 
       <nav className="rd-section rd-more" aria-label="More projects">
         <div className="rd-head rd-reveal"><h2>More projects</h2></div>
@@ -167,14 +183,6 @@ export default async function ProjectPage({ params }: { params: Params }) {
           ))}
         </div>
       </nav>
-
-      <section className="rd-ask rd-reveal">
-        <div>
-          <h2>Questions about {study.title}?</h2>
-          <p>Ask my AI – it knows my projects in detail.</p>
-        </div>
-        <TLink href="/#ask" className="rd-btn rd-btn-accent">Ask my AI →</TLink>
-      </section>
     </Shell>
   );
 }

@@ -107,6 +107,17 @@ export function ProjectLogo({ name }: { name: ProjectLogoName }) {
           </g>
         </svg>
       );
+    case "schnetzerhaus":
+      return (
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#dcebdc" />
+          {/* same mark as the house: a window with its green shutters */}
+          <g transform="translate(11 11.5) scale(.65)">
+            <path fill="#3f7d5c" d="M3 12h14v19H3zM3 34h14v20H3zM47 12h14v19H47zM47 34h14v20H47z" />
+            <path fill="none" stroke="#17211b" strokeWidth="4" d="M22 14h20v38H22zM32 14v38M22 27h20" />
+          </g>
+        </svg>
+      );
     case "ai-client":
       return (
         <svg viewBox="0 0 48 48" aria-hidden="true">

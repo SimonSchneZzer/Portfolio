@@ -97,6 +97,20 @@ A web app Simon built on his own that moves an Apple Music playlist to Spotify i
 - operations: unit tests for parser, scoring and file formats, daily checks on the home server (page loads, Apple link readable, Spotify search matches), push notifications for problems and access requests, usage numbers on his home server dashboard
 - shows API integration with OAuth, careful matching of messy real-world data, and a bold, minimal interface
 
+## Altes Schnetzerhaus – new website for a holiday house
+**Role:** Concept, design and development (for his family)  
+since 12/2026, in progress  
+Link: https://simon.schnetzer.at/projects/schnetzerhaus (case study)
+
+A redesign of the website of the Altes Schnetzerhaus, a self-catering holiday house from around 1790 in Lech am Arlberg that belongs to Simon's family. It replaces a very old content management system. The new site is not on the house's own domain yet.
+
+- three complete drafts first, then one chosen together with the family and developed further
+- one calm page with large photos, few colours and short texts, plus a page for each of the eight rooms; leads with summer, because the house is usually full in winter
+- month calendar with free, booked, arrival and departure days; no online booking on purpose, guests get in touch personally
+- free dates are updated by e-mail: only confirmed senders count, unclear lines are rejected, and every e-mail gets a reply (applied or conflict); an iCal file without guest names is available for booking portals
+- tech: static HTML, CSS and JavaScript, built with a small Python script; Python for the dates; self-hosted with Docker, nginx and Caddy
+- shows design work with real stakeholders, clear visual decisions and removing repetitive upkeep
+
 ## LSD – Lazy Student Dashboard
 **Role:** Frontend Developer and UX Designer  
 FH Salzburg, 2025, team of 2  

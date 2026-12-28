@@ -14,7 +14,7 @@ const storageKey = "new-projects-toast-seen";
 type Phase = "hidden" | "visible" | "leaving";
 
 /**
- * Introduces the newest projects (Vorleser and Playlist Transfer) once per browser session.
+ * Introduces the newest projects (Vorleser and the Schnetzerhaus) once per browser session.
  * Stays 7 seconds; hovering, touching or dragging pauses the countdown. Can be swiped away (left, right or up).
  */
 export function VorleserToast() {
@@ -253,7 +253,7 @@ export function VorleserToast() {
       >
         <p className="vorleser-toast-kicker np-kicker">New projects</p>
 
-        {/* Two projects, split by a thin diagonal line: Vorleser left-aligned, Playlist Transfer right-aligned */}
+        {/* Two projects, split by a thin diagonal line: Vorleser left-aligned, Schnetzerhaus right-aligned */}
         <div className="np-split">
           <div className="np-half np-left">
             <div className="np-head">
@@ -278,27 +278,21 @@ export function VorleserToast() {
 
           <div className="np-half np-right">
             <div className="np-head">
-              <p className="vorleser-toast-title np-title">Playlist Transfer</p>
-              {/* Playlist Transfer mark, animated once: the note draws itself in Apple pink fading into Spotify green */}
+              <p className="vorleser-toast-title np-title">Schnetzerhaus</p>
+              {/* The window of the house, animated once: the green shutters open */}
               <div className="np-logo np-logo-plain" aria-hidden="true">
                 <svg viewBox="0 0 64 64">
-                  <defs>
-                    <linearGradient id="np-pt-stroke" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0" stopColor="#ff2d6f" />
-                      <stop offset="1" stopColor="#1ed760" />
-                    </linearGradient>
-                  </defs>
-                  <rect width="64" height="64" rx="16" fill="#0b0b0d" />
-                  <g fill="none" stroke="url(#np-pt-stroke)" strokeWidth="4.6" strokeLinecap="round" strokeLinejoin="round">
-                    <path className="np-pt-draw" d="M24 45V17l22-5v28" pathLength={1} />
-                    <circle className="np-pt-draw np-pt-late" cx="18" cy="45" r="6.5" pathLength={1} />
-                    <circle className="np-pt-draw np-pt-late" cx="40" cy="40" r="6.5" pathLength={1} />
+                  <rect width="64" height="64" rx="16" fill="#dcebdc" />
+                  <g transform="translate(11 11.5) scale(.65)">
+                    <path className="np-sh-left" fill="#3f7d5c" d="M3 12h14v19H3zM3 34h14v20H3z" />
+                    <path className="np-sh-right" fill="#3f7d5c" d="M47 12h14v19H47zM47 34h14v20H47z" />
+                    <path fill="none" stroke="#17211b" strokeWidth="4" d="M22 14h20v38H22zM32 14v38M22 27h20" />
                   </g>
                 </svg>
               </div>
             </div>
-            <p className="vorleser-toast-text np-text">Your Apple Music playlists, now on Spotify.</p>
-            <Link href="/projects/playlist-transfer" className="vorleser-toast-primary np-cta np-cta-spot" onClick={() => dismiss("up")}>
+            <p className="vorleser-toast-text np-text">A farmhouse from around 1790 gets a new website.</p>
+            <Link href="/projects/schnetzerhaus" className="vorleser-toast-primary np-cta" onClick={() => dismiss("up")}>
               See the project
             </Link>
           </div>

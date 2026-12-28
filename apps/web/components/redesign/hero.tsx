@@ -17,7 +17,7 @@ export function Hero() {
       <div className="rd-stage" aria-hidden="true">
         <div className="rd-stack">
           <img src="/images/projects/progressa-dark.jpg" alt="" style={{ ["--z" as string]: "0px", ["--x" as string]: "-10%", ["--y" as string]: "34%", opacity: 0.5 }} />
-          <img src="/images/projects/playlist-transfer.jpg" alt="" style={{ ["--z" as string]: "100px", ["--x" as string]: "2%", ["--y" as string]: "20%", opacity: 0.8 }} />
+          <img src="/images/projects/schnetzerhaus.jpg" alt="" style={{ ["--z" as string]: "100px", ["--x" as string]: "2%", ["--y" as string]: "20%", opacity: 0.8 }} />
           <img src="/images/projects/vorleser-dark.jpg" alt="" className="is-front" style={{ ["--z" as string]: "200px", ["--x" as string]: "14%", ["--y" as string]: "6%" }} />
         </div>
       </div>

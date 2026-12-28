@@ -19,6 +19,10 @@ export interface CaseStudy {
   image: { src: string; darkSrc?: string; alt: string };
   /** Three phone screenshots (390 × 844 @2x, dark) for the top of the case study – mobile first */
   mobile: { src: string; alt: string }[];
+  /** Optional comparison with the version this project replaces */
+  before?: { src: string; alt: string; width: number; height: number; caption: string };
+  /** Still reachable under its address, but no longer shown in project lists (e.g. "More projects") */
+  unlisted?: boolean;
   links: { label: string; href: string; icon: LinkIconKind }[];
   intro: string[];
   sections: { heading: string; items: string[] }[];
@@ -178,6 +182,67 @@ export const caseStudies: CaseStudy[] = [
     schemaType: "WebApplication"
   },
   {
+    slug: "schnetzerhaus",
+    title: "Altes Schnetzerhaus",
+    logo: "schnetzerhaus",
+    updated: "2026-12-28",
+    seoTitle: "Schnetzerhaus – holiday house website",
+    description:
+      "Redesign by Simon Schnetzer for a holiday house in Lech am Arlberg: one calm page, a calendar of free dates and availability that is updated by e-mail.",
+    role: "Concept, design and development",
+    period: "Since 12/2026 · in progress",
+    tagline: "A farmhouse from around 1790 gets a website that is easy to read and easy to look after.",
+    image: { src: "/images/projects/schnetzerhaus.jpg", alt: "New home page of the Schnetzerhaus: large headline on pale green above a photo of the dark wooden house with green shutters" },
+    mobile: [
+      { src: "/images/projects/mobile/schnetzerhaus-1.jpg", alt: "The Schnetzerhaus home page on a phone with a photo of the house" },
+      { src: "/images/projects/mobile/schnetzerhaus-2.jpg", alt: "The rooms on a phone: a wooden bedroom with beds and washbasin, more rooms to the side" },
+      { src: "/images/projects/mobile/schnetzerhaus-3.jpg", alt: "Calendar on a phone: free days in green, booked days in red, arrival and departure days split diagonally" }
+    ],
+    before: {
+      src: "/images/projects/schnetzerhaus-before.png",
+      alt: "The previous website: small photos, small blue headings and narrow text columns",
+      width: 768,
+      height: 372,
+      caption: "The website it replaces"
+    },
+    links: [],
+    intro: [
+      "The Alte Schnetzerhaus is a self-catering holiday house in Lech am Arlberg that belongs to my family. Its website runs on a very old content management system, with small pictures and free dates typed in as a list.",
+      "I am designing and building the replacement. It is not on the house’s own domain yet, so this page shows the current state of the work."
+    ],
+    sections: [
+      {
+        heading: "From three drafts to one",
+        items: [
+          "I built three complete drafts with different ideas instead of discussing one, and we chose together",
+          "The first draft became the base, and the fold-out history came over from the third",
+          "The familiar sections stayed: home, facilities, location, history and contact",
+          "The house is usually full in winter, so pictures, texts and dates lead with summer"
+        ]
+      },
+      {
+        heading: "What guests see",
+        items: [
+          "One page with large photos, few colours and short texts, plus a page for each of the eight rooms",
+          "A month calendar that shows free, booked, arrival and departure days at a glance",
+          "The full history of the house, one chapter at a time",
+          "Guests see what is free and then get in touch personally; there is no online booking on purpose"
+        ]
+      },
+      {
+        heading: "Updating dates by e-mail",
+        items: [
+          "The owner sends an e-mail with the dates, and the calendar changes without anyone opening an admin page",
+          "Every e-mail gets a reply: applied, or a conflict with a link to the month in question",
+          "Only confirmed senders count, and an unclear line rejects the whole e-mail; the system never guesses",
+          "The same data feeds an iCal file for booking portals, without any guest names"
+        ]
+      }
+    ],
+    stack: ["HTML", "CSS", "JavaScript", "Python", "iCal", "Docker", "nginx", "Caddy", "Playwright"],
+    schemaType: "CreativeWork"
+  },
+  {
     slug: "surebet",
     title: "Surebet",
     logo: "surebet",
@@ -233,6 +298,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "playlist-transfer",
+    unlisted: true,
     title: "Playlist Transfer",
     logo: "playlist",
     updated: "2026-12-08",

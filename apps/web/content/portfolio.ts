@@ -6,7 +6,7 @@ export interface FocusArea {
   icon: FocusIconName;
 }
 
-export type ProjectLogoName = "vorleser" | "progressa" | "compass" | "surebet" | "playlist" | "ai-client" | "chatbot";
+export type ProjectLogoName = "vorleser" | "progressa" | "compass" | "surebet" | "playlist" | "schnetzerhaus" | "ai-client" | "chatbot";
 
 export type LinkIconName = "cv" | "linkedin" | "github" | "email" | "phone";
 
@@ -100,14 +100,13 @@ export const portfolioContent = {
       ctaLabel: "Open app"
     },
     {
-      title: "Playlist Transfer",
-      caseStudy: "playlist-transfer",
-      logo: "playlist",
-      role: "Solo developer, own project",
+      title: "Altes Schnetzerhaus",
+      caseStudy: "schnetzerhaus",
+      logo: "schnetzerhaus",
+      role: "Design and development, for my family",
       summary:
-        "Moves an Apple Music playlist to Spotify: paste a link, check every match, and the playlist lands privately in your own account. Careful matching without shared IDs, explanations only on request.",
-      href: "/playlist-transfer/",
-      ctaLabel: "Open app"
+        "A new website for a Walser farmhouse from around 1790 in Lech am Arlberg: one calm page instead of an old CMS, with a calendar of free dates that is updated by e-mail. In progress.",
+      ctaLabel: "Case study"
     },
     {
       title: "Surebet",

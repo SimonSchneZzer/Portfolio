@@ -68,10 +68,11 @@
 .vorleser-toast-bars i:nth-child(4) { --low: .2; --high: .4; animation-delay: 150ms; }
 @keyframes vt-eq { 0%, 100% { transform: scaleY(var(--high)); } 50% { transform: scaleY(var(--low)); } }
 
-/* Playlist Transfer: the note draws once */
-.np-pt-draw { stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: vt-draw 900ms cubic-bezier(.65, 0, .35, 1) 500ms forwards; }
-.np-pt-late { animation-delay: 1100ms; }
-@keyframes vt-draw { to { stroke-dashoffset: 0; } }
+/* Schnetzerhaus: the shutters open once */
+.np-sh-left, .np-sh-right { transform-box: fill-box; animation: vt-shutter 800ms cubic-bezier(.22, 1, .36, 1) 700ms backwards; }
+.np-sh-left { transform-origin: right center; }
+.np-sh-right { transform-origin: left center; }
+@keyframes vt-shutter { from { transform: scaleX(0); } to { transform: none; } }
 
 .np-title { margin: 0; font-family: var(--rd-display), sans-serif; font-size: 18px; font-weight: 600; letter-spacing: -.02em;
   line-height: 1.15; }
@@ -113,6 +114,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .vorleser-toast, .np-kicker, .np-half > *, .vorleser-toast-bars i { animation: none !important; }
-  .np-pt-draw { animation: none !important; stroke-dashoffset: 0; }
+  .np-sh-left, .np-sh-right { animation: none !important; }
   .vorleser-toast.is-leaving { transform: none !important; }
 }

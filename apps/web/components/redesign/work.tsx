@@ -4,20 +4,20 @@ import { portfolioContent } from "@/content/portfolio";
 const images: Record<string, string> = {
   vorleser: "/images/projects/vorleser-dark.jpg",
   progressa: "/images/projects/progressa-dark.jpg",
-  "playlist-transfer": "/images/projects/playlist-transfer.jpg",
+  schnetzerhaus: "/images/projects/schnetzerhaus.jpg",
   surebet: "/images/projects/surebet-dark.jpg"
 };
 
 const tag: Record<string, string> = {
   vorleser: "Own project · Open source",
   progressa: "Team of five · Lead",
-  "playlist-transfer": "Own project",
+  schnetzerhaus: "For my family · In progress",
   surebet: "Own project"
 };
 
 const short: Record<string, string> = {
   progressa: "Real-time Kanban with an AI coach. Project lead and frontend.",
-  "playlist-transfer": "Apple Music playlists to Spotify, every match checked.",
+  schnetzerhaus: "New website for a holiday house from around 1790 in Lech.",
   surebet: "Odds from official APIs, matched and turned into arbitrage."
 };
 
