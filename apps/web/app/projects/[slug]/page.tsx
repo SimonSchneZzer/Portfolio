@@ -71,7 +71,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
       }
     ]
   };
-  const otherStudies = caseStudies.filter((other) => other.slug !== study.slug && !other.unlisted);
+  const otherStudies = caseStudies.filter((other) => other.slug !== study.slug);
   const shot = (s: typeof study) => s.image.darkSrc ?? s.image.src;
 
   return (

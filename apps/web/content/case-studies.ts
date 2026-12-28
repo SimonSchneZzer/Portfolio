@@ -2,7 +2,7 @@ import type { ProjectLogoName } from "@/content/portfolio";
 
 export type LinkIconKind = "download" | "github" | "chat" | "app" | "school";
 
-/** Long-form project pages (/projects/[slug]). Public facts only, taken from the knowledge base. */
+/** Long-form project pages (/projects/[slug]). Every entry shows up under "More projects" on the others, without exception. Public facts only, taken from the knowledge base. */
 export interface CaseStudy {
   slug: string;
   title: string;
@@ -21,8 +21,6 @@ export interface CaseStudy {
   mobile: { src: string; alt: string }[];
   /** Optional comparison with the version this project replaces */
   before?: { src: string; alt: string; width: number; height: number; caption: string };
-  /** Still reachable under its address, but no longer shown in project lists (e.g. "More projects") */
-  unlisted?: boolean;
   links: { label: string; href: string; icon: LinkIconKind }[];
   intro: string[];
   sections: { heading: string; items: string[] }[];
@@ -298,7 +296,6 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "playlist-transfer",
-    unlisted: true,
     title: "Playlist Transfer",
     logo: "playlist",
     updated: "2026-12-08",
