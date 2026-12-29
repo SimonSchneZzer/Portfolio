@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 // "Report a problem / Suggest an idea" – sends straight to Web3Forms, like the Vorleser app.
 // Form data instead of JSON: a simple CORS request without preflight (Web3Forms blocks preflights).
 // The access key may live in the code: it only delivers to Simon's stored address, which appears nowhere.
-const KEY = "b8bf57d6-9254-472a-8d37-72aac7141ccd";
+const KEY = "97648b1d-c7cc-4df8-883b-e6b883f439fc";
 const ENDPOINT = "https://api.web3forms.com/submit";
 const LIMIT = 3;
 const WINDOW = 3600e3;
