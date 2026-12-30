@@ -4,7 +4,7 @@ import { TLink } from "@/components/redesign/transition";
 
 // Imprint (§ 25 MedienG, small website) and privacy notice (GDPR Art. 13), also for /compass (Curriculum Compass)
 // /vorleser (download page + the app's anonymous weekly count, vorleser/zaehler.py), /surebet (odds study project) and
-// /playlist-transfer (Apple Music → Spotify, repo playlist-transfer: Spotify login, session only in server memory) and /schnetzerhaus (draft, counter + enquiry form via Web3Forms), /schnetzerin (draft, counter only).
+// /playlist-transfer (Apple Music → Spotify, repo playlist-transfer: Spotify login, session only in server memory) and /schnetzerhaus (draft, counter + enquiry form via our own server, repo schnetzerhaus/anfrage), /schnetzerin (draft, counter only).
 // Keep this in sync with what the site really does: visit counter (components/visit-counter.tsx, GoatCounter on the
 // home server), access logs (Caddy, masked IPs), chat (apps/api, Cloudflare Workers AI) and localStorage (feedback rate limit).
 export const metadata: Metadata = {
@@ -193,10 +193,13 @@ export default function LegalPage() {
             count visits to these pages.
           </p>
           <p>
-            If you use &ldquo;Jetzt anfragen&rdquo; (enquire now), your browser sends the form through the form service
-            Web3Forms, which forwards it to me as an e-mail; I pass it on to the owners of the house. It contains the
-            dates, your e-mail address and, if you enter them, your phone number and message, and nothing else. It is
-            used only to answer your enquiry. Legal basis: your request (Art. 6(1)(b) GDPR).
+            If you use &ldquo;Jetzt anfragen&rdquo; (enquire now), the form is sent to my server, which forwards it by
+            e-mail to the owner of the house, Harald Schnetzer, and sends you a short confirmation. No form service is
+            involved. It contains the dates, your e-mail address and, if you enter them, your phone number and message,
+            and nothing else. My server deletes the enquiry from the form once the e-mails are sent; the e-mails
+            themselves stay in our mailboxes, and server backups may hold a copy for a while. To prevent abuse, your
+            IP address is counted briefly in memory but not stored with the enquiry. It is all used only to answer your
+            enquiry. Legal basis: your request (Art. 6(1)(b) GDPR).
           </p>
 
           <h2>Schnetzerin</h2>
