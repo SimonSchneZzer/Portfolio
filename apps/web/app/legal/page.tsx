@@ -199,7 +199,8 @@ export default function LegalPage() {
             and nothing else. My server deletes the enquiry from the form once the e-mails are sent; the e-mails
             themselves stay in our mailboxes, and server backups may hold a copy for a while. The private booking
             system of the house also remembers your e-mail address for six months, so that the owner can see that an
-            enquiry came from the website. To prevent abuse, your IP address is counted briefly in memory but not
+            enquiry came from the website, and compares it with earlier guests, so that the owner can see whether you
+            have stayed before. To prevent abuse, your IP address is counted briefly in memory but not
             stored with the enquiry. It is all used only to answer and handle your enquiry. Legal basis: your request (Art. 6(1)(b) GDPR).
           </p>
 
