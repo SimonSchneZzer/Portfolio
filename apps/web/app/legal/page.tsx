@@ -4,7 +4,7 @@ import { TLink } from "@/components/redesign/transition";
 
 // Imprint (§ 25 MedienG, small website) and privacy notice (GDPR Art. 13), also for /compass (Curriculum Compass)
 // /vorleser (download page + the app's anonymous weekly count, vorleser/zaehler.py), /surebet (odds study project) and
-// /playlist-transfer (Apple Music → Spotify, repo playlist-transfer: Spotify login, session only in server memory) and /schnetzerhaus, /schnetzerin (website drafts, counter only).
+// /playlist-transfer (Apple Music → Spotify, repo playlist-transfer: Spotify login, session only in server memory) and /schnetzerhaus (draft, counter + enquiry form via Web3Forms), /schnetzerin (draft, counter only).
 // Keep this in sync with what the site really does: visit counter (components/visit-counter.tsx, GoatCounter on the
 // home server), access logs (Caddy, masked IPs), chat (apps/api, Cloudflare Workers AI) and localStorage (feedback rate limit).
 export const metadata: Metadata = {
@@ -188,9 +188,15 @@ export default function LegalPage() {
           <h2>Altes Schnetzerhaus</h2>
           <p>
             The pages under /schnetzerhaus/ are drafts for the new website of a holiday house in Lech am Arlberg. They
-            load everything from my server, including the calendar with free dates, set no cookies and have no forms. If
-            you write to the address given there, your e-mail goes to the owners of the house. The visit statistics
-            described above also count visits to these pages.
+            load everything from my server, including the calendar with free dates, and set no cookies. If you write to the
+            address given there, your e-mail goes to the owners of the house. The visit statistics described above also
+            count visits to these pages.
+          </p>
+          <p>
+            If you use &ldquo;Jetzt anfragen&rdquo; (enquire now), your browser sends the form through the form service
+            Web3Forms, which forwards it to me as an e-mail; I pass it on to the owners of the house. It contains the
+            dates, your e-mail address and, if you enter them, your phone number and message, and nothing else. It is
+            used only to answer your enquiry. Legal basis: your request (Art. 6(1)(b) GDPR).
           </p>
 
           <h2>Schnetzerin</h2>
