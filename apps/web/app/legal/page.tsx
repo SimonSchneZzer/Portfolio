@@ -4,7 +4,7 @@ import { TLink } from "@/components/redesign/transition";
 
 // Imprint (§ 25 MedienG, small website) and privacy notice (GDPR Art. 13), also for /compass (Curriculum Compass)
 // /vorleser (download page + the app's anonymous weekly count, vorleser/zaehler.py), /surebet (odds study project) and
-// /playlist-transfer (Apple Music → Spotify, repo playlist-transfer: Spotify login, session only in server memory) and /schnetzerhaus (website drafts, counter only).
+// /playlist-transfer (Apple Music → Spotify, repo playlist-transfer: Spotify login, session only in server memory) and /schnetzerhaus, /schnetzerin (website drafts, counter only).
 // Keep this in sync with what the site really does: visit counter (components/visit-counter.tsx, GoatCounter on the
 // home server), access logs (Caddy, masked IPs), chat (apps/api, Cloudflare Workers AI) and localStorage (feedback rate limit).
 export const metadata: Metadata = {
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 const contactEmail = "simon@schnetzer.at";
-const lastUpdated = "28 December 2026";
+const lastUpdated = "30 December 2026";
 
 export default function LegalPage() {
   return (
@@ -190,6 +190,14 @@ export default function LegalPage() {
             The pages under /schnetzerhaus/ are drafts for the new website of a holiday house in Lech am Arlberg. They
             load everything from my server, including the calendar with free dates, set no cookies and have no forms. If
             you write to the address given there, your e-mail goes to the owners of the house. The visit statistics
+            described above also count visits to these pages.
+          </p>
+
+          <h2>Schnetzerin</h2>
+          <p>
+            The pages under /schnetzerin/ are a draft for the new website of Michaela Schnetzer (meditation, mental
+            training, medicinal plants). They load everything from my server, set no cookies and have no forms. If you
+            write to the address or call the number given there, you reach Michaela Schnetzer. The visit statistics
             described above also count visits to these pages.
           </p>
 
