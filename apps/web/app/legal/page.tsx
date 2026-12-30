@@ -197,9 +197,10 @@ export default function LegalPage() {
             e-mail to the owner of the house, Harald Schnetzer, and sends you a short confirmation. No form service is
             involved. It contains the dates, your e-mail address and, if you enter them, your phone number and message,
             and nothing else. My server deletes the enquiry from the form once the e-mails are sent; the e-mails
-            themselves stay in our mailboxes, and server backups may hold a copy for a while. To prevent abuse, your
-            IP address is counted briefly in memory but not stored with the enquiry. It is all used only to answer your
-            enquiry. Legal basis: your request (Art. 6(1)(b) GDPR).
+            themselves stay in our mailboxes, and server backups may hold a copy for a while. The private booking
+            system of the house also remembers your e-mail address for six months, so that the owner can see that an
+            enquiry came from the website. To prevent abuse, your IP address is counted briefly in memory but not
+            stored with the enquiry. It is all used only to answer and handle your enquiry. Legal basis: your request (Art. 6(1)(b) GDPR).
           </p>
 
           <h2>Schnetzerin</h2>
