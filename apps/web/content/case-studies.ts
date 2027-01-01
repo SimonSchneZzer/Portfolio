@@ -205,7 +205,7 @@ export const caseStudies: CaseStudy[] = [
     },
     links: [],
     intro: [
-      "The Alte Schnetzerhaus is a self-catering holiday house in Lech am Arlberg that belongs to my family. Its website runs on a very old content management system, with small pictures and free dates typed in as a list.",
+      "The Alte Schnetzerhaus is a self-catering holiday house in Lech am Arlberg. Its website runs on a very old content management system, with small pictures and free dates typed in as a list.",
       "I am designing and building the replacement. It is not on the house’s own domain yet, so this page shows the current state of the work."
     ],
     sections: [
@@ -246,7 +246,7 @@ export const caseStudies: CaseStudy[] = [
     updated: "2027-01-01",
     seoTitle: "Hausbuch – holiday house booking system",
     description:
-      "Booking system by Simon Schnetzer for a family holiday house: calendar, customers, invoices and statistics in one place instead of an Excel sheet.",
+      "Booking system by Simon Schnetzer for a holiday house: calendar, customers, invoices and statistics in one place instead of an Excel sheet.",
     role: "Concept, design and development",
     period: "Since 12/2026 · in use",
     tagline: "Twenty years of bookings move from an Excel sheet into a system that is easier to use than the sheet.",
@@ -258,7 +258,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     links: [],
     intro: [
-      "My family rents out the Alte Schnetzerhaus, a holiday house in Lech am Arlberg. Bookings lived in an Excel sheet that went back to 2006. Hausbuch replaces it and keeps customers, stays and invoices in one place.",
+      "The Alte Schnetzerhaus is a holiday house in Lech am Arlberg. Its bookings lived in an Excel sheet that went back to 2006. Hausbuch replaces it and keeps customers, stays and invoices in one place.",
       "It holds guest data, so it only runs on a private network and there is no public link. All guests and amounts in these pictures are invented."
     ],
     sections: [

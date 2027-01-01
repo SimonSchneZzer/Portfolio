@@ -103,7 +103,7 @@ export const portfolioContent = {
       title: "Altes Schnetzerhaus",
       caseStudy: "schnetzerhaus",
       logo: "schnetzerhaus",
-      role: "Design and development, for my family",
+      role: "Design and development",
       summary:
         "A new website for a Walser farmhouse from around 1790 in Lech am Arlberg: one calm page instead of an old CMS, with a calendar of free dates that comes straight from the booking system. In progress.",
       ctaLabel: "Case study"
@@ -112,20 +112,10 @@ export const portfolioContent = {
       title: "Hausbuch",
       caseStudy: "hausbuch",
       logo: "hausbuch",
-      role: "Design and development, for my family",
+      role: "Design and development",
       summary:
-        "A booking system for our family's holiday house in Lech: calendar, customers, invoices and statistics in one place instead of an Excel sheet. In daily use, only on a private network.",
+        "A booking system for a holiday house in Lech: calendar, customers, invoices and statistics in one place instead of an Excel sheet. In daily use, only on a private network.",
       ctaLabel: "Case study"
-    },
-    {
-      title: "Surebet",
-      caseStudy: "surebet",
-      logo: "surebet",
-      role: "Solo developer, own project",
-      summary:
-        "A scanner that pulls betting odds from several official APIs, matches the same game across sources and finds arbitrage, with a calculator that shows the guaranteed profit after fees and rounding.",
-      href: "/surebet/",
-      ctaLabel: "Open app"
     },
     {
       title: "AI client projects at neke‑neke",

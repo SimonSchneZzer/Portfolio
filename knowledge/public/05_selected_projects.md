@@ -98,13 +98,13 @@ A web app Simon built on his own that moves an Apple Music playlist to Spotify i
 - shows API integration with OAuth, careful matching of messy real-world data, and a bold, minimal interface
 
 ## Altes Schnetzerhaus – new website for a holiday house
-**Role:** Concept, design and development (for his family)  
+**Role:** Concept, design and development  
 since 12/2026, in progress  
 Link: https://simon.schnetzer.at/projects/schnetzerhaus (case study)
 
-A redesign of the website of the Altes Schnetzerhaus, a self-catering holiday house from around 1790 in Lech am Arlberg that belongs to Simon's family. It replaces a very old content management system. The new site is not on the house's own domain yet.
+A redesign of the website of the Altes Schnetzerhaus, a self-catering holiday house from around 1790 in Lech am Arlberg. It replaces a very old content management system. The new site is not on the house's own domain yet.
 
-- three complete drafts first, then one chosen together with the family and developed further
+- three complete drafts first, then one chosen together with the owners and developed further
 - one calm page with large photos, few colours and short texts, plus a page for each of the eight rooms; leads with summer, because the house is usually full in winter
 - month calendar with free, booked, arrival and departure days; no online booking on purpose, guests get in touch personally
 - free dates come automatically from Hausbuch, the booking system Simon built for the house; only booked and blocked periods, never guest names; an iCal file is available for booking portals
@@ -112,11 +112,11 @@ A redesign of the website of the Altes Schnetzerhaus, a self-catering holiday ho
 - shows design work with real stakeholders, clear visual decisions and removing repetitive upkeep
 
 ## Hausbuch – booking system for a holiday house
-**Role:** Concept, design and development (for his family)  
+**Role:** Concept, design and development  
 since 12/2026, in use  
 Link: https://simon.schnetzer.at/projects/hausbuch (case study; the app itself is private and has no public link)
 
-A booking system for the Altes Schnetzerhaus, the holiday house of Simon's family in Lech am Arlberg. It replaces an Excel sheet with bookings going back to 2006.
+A booking system for the Altes Schnetzerhaus, a holiday house in Lech am Arlberg. It replaces an Excel sheet with bookings going back to 2006.
 
 - calendar of half a year at a glance; stays are entered by dragging across the days, double bookings are caught while dragging
 - invoices as PDF with a live preview, including tourist tax, VAT and partial payments

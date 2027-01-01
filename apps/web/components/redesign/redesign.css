@@ -76,8 +76,6 @@ html:has(.rd) { background: #0A0A0C; scroll-behavior: smooth; }
 
 /* Work cards */
 .rd-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px; }
-/* Selected work: four cards, so two per row instead of three and one left over */
-.rd-grid-work { grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
 .rd-card { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 24px; overflow: hidden; background: var(--surface);
   transition: border-color .4s, transform .6s var(--ease), opacity .8s var(--ease); }
 .rd-card:hover { border-color: color-mix(in srgb, var(--accent) 40%, transparent); transform: translateY(-4px); }

@@ -6,22 +6,19 @@ const images: Record<string, string> = {
   progressa: "/images/projects/progressa-dark.jpg",
   schnetzerhaus: "/images/projects/schnetzerhaus.jpg",
   hausbuch: "/images/projects/hausbuch.jpg",
-  surebet: "/images/projects/surebet-dark.jpg"
 };
 
 const tag: Record<string, string> = {
   vorleser: "Own project · Open source",
   progressa: "Team of five · Lead",
-  schnetzerhaus: "For my family · In progress",
-  hausbuch: "For my family · In use",
-  surebet: "Own project"
+  schnetzerhaus: "Website · In progress",
+  hausbuch: "Web app · In use",
 };
 
 const short: Record<string, string> = {
   progressa: "Real-time Kanban with an AI coach. Project lead and frontend.",
   schnetzerhaus: "New website for a holiday house from around 1790 in Lech.",
-  hausbuch: "Booking system for the same house: calendar, invoices, statistics.",
-  surebet: "Odds from official APIs, matched and turned into arbitrage."
+  hausbuch: "Booking system for a holiday house: calendar, invoices, statistics.",
 };
 
 export function Work() {
@@ -35,7 +32,7 @@ export function Work() {
         <h2>Selected work</h2>
         <p>Projects · built and shipped</p>
       </div>
-      <div className="rd-grid rd-grid-work">
+      <div className="rd-grid">
         <TLink href={`/projects/${lead.caseStudy}`} className="rd-card rd-card-wide rd-reveal">
           <div className="rd-card-img"><img src={images[lead.caseStudy!]} alt={`${lead.title} screenshot`} data-vt={`shot-${lead.caseStudy}`} /></div>
           <div className="rd-card-body">
