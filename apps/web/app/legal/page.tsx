@@ -87,11 +87,19 @@ export default function LegalPage() {
 
           <h2>Report a problem or idea</h2>
           <p>
-            If you use &ldquo;Report a problem&rdquo; or &ldquo;Suggest an idea&rdquo;, your message is sent through the
-            form service Web3Forms, which forwards it to me as an e-mail. It contains what you write, your e-mail address
-            only if you enter one, and – unless you untick it – technical details shown in the form before sending (page
-            address, browser, language, window size and, if the chat failed, the error). I use it only to answer and to
-            fix the problem, and delete the e-mail when it is done. Legal basis: your request (Art. 6(1)(b) GDPR).
+            If you use &ldquo;Report a problem&rdquo; or &ldquo;Suggest an idea&rdquo;, your message goes to my
+            own server in Austria, no form service is involved. It contains what you write, your e-mail address only if
+            you enter one, and – unless you untick it – technical details shown in the form before sending (page address,
+            browser, language, window size and, if the chat failed, the error).
+          </p>
+          <p>
+            The message becomes an entry in my private task list. Your e-mail address is not stored there: if you enter
+            one, the server also sends me the message as an e-mail so that I can answer you, and I delete that e-mail
+            when it is done. An AI assistant may help me with the task list; the text of your message (never your
+            address, unless you write it in the text) can then be processed by Anthropic or Mistral AI. To prevent abuse,
+            your IP address is kept in memory only and for about an hour. I use all of this only to answer you and to
+            fix the problem, and delete your message on request. Legal basis: your request (Art. 6(1)(b) GDPR) and
+            legitimate interest in preventing abuse (Art. 6(1)(f) GDPR).
           </p>
 
           <h2>Stored in your browser</h2>
@@ -116,11 +124,10 @@ export default function LegalPage() {
             (Art. 6(1)(b) GDPR).
           </p>
           <p>
-            If you use &ldquo;Report a problem or idea&rdquo;, your message is sent through the form service Web3Forms,
-            which forwards it to me as an e-mail. It contains what you write, your e-mail address only if you enter one,
-            and – unless you untick it – technical details shown in the form before sending (programme, page address,
-            data date, language, browser and window size). I use it only to answer and to fix the problem, and delete
-            the e-mail when it is done. Legal basis: your request (Art. 6(1)(b) GDPR).
+            If you use &ldquo;Report a problem or idea&rdquo;, your message goes to my own server as described under
+            &ldquo;Report a problem or idea&rdquo; above. The technical details shown in the form before sending are
+            programme, page address, data date, language, browser and window size. Your browser&apos;s local storage
+            keeps only the times of the messages you sent in the last hour.
           </p>
 
           <h2>Vorleser</h2>
@@ -149,8 +156,8 @@ export default function LegalPage() {
             to this page.
           </p>
           <p>
-            If you use &ldquo;Fehler melden · Idee&rdquo; (report a problem or idea), your message is sent through the
-            form service Web3Forms to me as an e-mail, exactly as described for Curriculum Compass above (technical details shown before
+            If you use &ldquo;Fehler melden · Idee&rdquo; (report a problem or idea), your message goes to my own
+            server as described under &ldquo;Report a problem or idea&rdquo; above (technical details shown before
             sending: page address, data date, browser, language and window size). To prevent accidental repeat
             messages, your browser&apos;s local storage keeps only the times of the messages you sent in the last hour.
             Legal basis: your request (Art. 6(1)(b) GDPR).
@@ -178,7 +185,7 @@ export default function LegalPage() {
           <p>
             Spotify only lets a few approved accounts use apps like this. If you request access via &ldquo;Zugang
             anfragen&rdquo; (request access), your message and the e-mail address of your Spotify account reach me through
-            Web3Forms as described for Curriculum Compass above; I enter the address in Spotify&apos;s developer dashboard
+            my own server as described under &ldquo;Report a problem or idea&rdquo; above; I enter the address in Spotify&apos;s developer dashboard
             to approve you, and remove both when you no longer need access. &ldquo;Fehler melden&rdquo; and &ldquo;Idee
             vorschlagen&rdquo; work the same way (technical details shown before sending: step, number of songs, whether
             Spotify is connected, browser, language and window size); your browser&apos;s local storage keeps only the
@@ -218,9 +225,9 @@ export default function LegalPage() {
           </p>
           <p>
             If you use &ldquo;Hausbuch anfragen&rdquo; (ask about Hausbuch) or &ldquo;Fehler melden&rdquo; (report a
-            problem), your message is sent through the form service Web3Forms to me as an e-mail, with your e-mail
-            address if you enter one and, unless you untick it, the technical details shown in the form (page address,
-            browser, language and window size). Your browser&apos;s local storage keeps only the times of the messages
+            problem), your message goes to my own server as described under &ldquo;Report a problem or idea&rdquo;
+            above, with your e-mail address if you enter one and, unless you untick it, the technical details shown in
+            the form (page address, browser, language and window size). Your browser&apos;s local storage keeps only the times of the messages
             you sent in the last hour. I use it only to answer you or to fix the problem. Legal basis: your request
             (Art. 6(1)(b) GDPR).
           </p>

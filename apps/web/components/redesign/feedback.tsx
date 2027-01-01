@@ -2,11 +2,9 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
-// "Report a problem / Suggest an idea" – sends straight to Web3Forms, like the Vorleser app.
-// Form data instead of JSON: a simple CORS request without preflight (Web3Forms blocks preflights).
-// The access key may live in the code: it only delivers to Simon's stored address, which appears nowhere.
-const KEY = "97648b1d-c7cc-4df8-883b-e6b883f439fc";
-const ENDPOINT = "https://api.web3forms.com/submit";
+// "Report a problem / Suggest an idea" – goes to our own server (repo homeserver-dashboard, rueckmeldung/): a ticket for Simon,
+// plus an e-mail only if the visitor leaves an address.
+const ENDPOINT = "/rueckmeldung";
 const LIMIT = 3;
 const WINDOW = 3600e3;
 const STORE = "rd-feedback";
@@ -14,9 +12,9 @@ const STORE = "rd-feedback";
 type Kind = "bug" | "idea";
 type State = "idle" | "sending" | "sent" | "error" | "offline" | "limit";
 
-const TEXT: Record<Kind, { title: string; word: string; placeholder: string }> = {
-  bug: { title: "Report a problem", word: "Fehler", placeholder: "What went wrong? A few words are enough." },
-  idea: { title: "Suggest an idea", word: "Idee", placeholder: "What would make this site more useful for you?" }
+const TEXT: Record<Kind, { title: string; placeholder: string }> = {
+  bug: { title: "Report a problem", placeholder: "What went wrong? A few words are enough." },
+  idea: { title: "Suggest an idea", placeholder: "What would make this site more useful for you?" }
 };
 
 function recent(): number[] {
@@ -86,23 +84,18 @@ export function FeedbackDialog() {
     if (mail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) { setHint("That email address doesn't look right."); return; }
     if (recent().length >= LIMIT) { setState("limit"); return; }
     const form = new FormData(e.currentTarget);
-    const fields: Record<string, string> = {
-      access_key: KEY,
-      botcheck: form.get("botcheck") ? "true" : "",
-      subject: `Portfolio: ${TEXT[kind].word}`,
-      from_name: "Portfolio",
-      message: message.trim(),
-      Art: TEXT[kind].word,
-      "Antwort an": mail || "(keine Angabe)",
-      "Technische Infos": withTech ? techInfo(context) : "(nicht mitgeschickt)",
-      ...(mail ? { email: mail, replyto: mail } : {})
-    };
-    const body = new FormData();
-    for (const [k, v] of Object.entries(fields)) body.append(k, v);
+    const body = new URLSearchParams({
+      projekt: "portfolio",
+      art: kind === "bug" ? "fehler" : "idee",
+      nachricht: message.trim(),
+      email: mail,
+      technik: withTech ? techInfo(context) : "",
+      botcheck: form.get("botcheck") ? "true" : ""
+    });
     setHint("");
     setState("sending");
     try {
-      const r = await fetch(ENDPOINT, { method: "POST", headers: { Accept: "application/json" }, body });
+      const r = await fetch(ENDPOINT, { method: "POST", body });
       const res = (await r.json().catch(() => ({}))) as { success?: boolean };
       if (!r.ok || !res.success) throw new Error(String(r.status));
       try { localStorage.setItem(STORE, JSON.stringify([...recent(), Date.now()])); } catch { /* private mode */ }
@@ -146,7 +139,7 @@ export function FeedbackDialog() {
         </div>
 
         <label className="rd-sr" htmlFor="rd-fb-msg">Message</label>
-        <textarea id="rd-fb-msg" ref={msgRef} value={message} onChange={(e) => setMessage(e.target.value)} placeholder={t.placeholder} rows={5} maxLength={4000} />
+        <textarea id="rd-fb-msg" ref={msgRef} value={message} onChange={(e) => setMessage(e.target.value)} placeholder={t.placeholder} rows={5} maxLength={2000} />
 
         <label className="rd-sr" htmlFor="rd-fb-mail">Email (optional)</label>
         <input id="rd-fb-mail" type="email" value={mail} onChange={(e) => setMail(e.target.value)} placeholder="Email (optional, for a reply)" autoComplete="email" />
