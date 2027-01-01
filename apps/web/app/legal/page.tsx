@@ -212,7 +212,8 @@ export default function LegalPage() {
             What you enter is kept only in the server&apos;s memory and is deleted after two hours without use, or
             at once if you choose &ldquo;Neu beginnen&rdquo; (start over). Please do not enter real guest data. To prevent
             abuse, your IP address is counted in memory for about an hour. The visit statistics described above also
-            count visits to this page. Legal basis: your request (Art. 6(1)(b) GDPR) and legitimate interest in
+            count visits to this page. If you choose light or dark colours in the settings, your browser&apos;s local
+            storage remembers it. Legal basis: your request (Art. 6(1)(b) GDPR) and legitimate interest in
             preventing abuse (Art. 6(1)(f) GDPR).
           </p>
           <p>
