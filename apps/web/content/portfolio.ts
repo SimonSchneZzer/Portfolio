@@ -6,7 +6,7 @@ export interface FocusArea {
   icon: FocusIconName;
 }
 
-export type ProjectLogoName = "vorleser" | "progressa" | "compass" | "surebet" | "playlist" | "schnetzerhaus" | "ai-client" | "chatbot";
+export type ProjectLogoName = "vorleser" | "progressa" | "compass" | "surebet" | "playlist" | "schnetzerhaus" | "hausbuch" | "ai-client" | "chatbot";
 
 export type LinkIconName = "cv" | "linkedin" | "github" | "email" | "phone";
 
@@ -105,7 +105,16 @@ export const portfolioContent = {
       logo: "schnetzerhaus",
       role: "Design and development, for my family",
       summary:
-        "A new website for a Walser farmhouse from around 1790 in Lech am Arlberg: one calm page instead of an old CMS, with a calendar of free dates that is updated by e-mail. In progress.",
+        "A new website for a Walser farmhouse from around 1790 in Lech am Arlberg: one calm page instead of an old CMS, with a calendar of free dates that comes straight from the booking system. In progress.",
+      ctaLabel: "Case study"
+    },
+    {
+      title: "Hausbuch",
+      caseStudy: "hausbuch",
+      logo: "hausbuch",
+      role: "Design and development, for my family",
+      summary:
+        "A booking system for our family's holiday house in Lech: calendar, customers, invoices and statistics in one place instead of an Excel sheet. In daily use, only on a private network.",
       ctaLabel: "Case study"
     },
     {

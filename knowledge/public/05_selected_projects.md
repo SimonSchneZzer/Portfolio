@@ -107,9 +107,26 @@ A redesign of the website of the Altes Schnetzerhaus, a self-catering holiday ho
 - three complete drafts first, then one chosen together with the family and developed further
 - one calm page with large photos, few colours and short texts, plus a page for each of the eight rooms; leads with summer, because the house is usually full in winter
 - month calendar with free, booked, arrival and departure days; no online booking on purpose, guests get in touch personally
-- free dates are updated by e-mail: only confirmed senders count, unclear lines are rejected, and every e-mail gets a reply (applied or conflict); an iCal file without guest names is available for booking portals
+- free dates come automatically from Hausbuch, the booking system Simon built for the house; only booked and blocked periods, never guest names; an iCal file is available for booking portals
 - tech: static HTML, CSS and JavaScript, built with a small Python script; Python for the dates; self-hosted with Docker, nginx and Caddy
 - shows design work with real stakeholders, clear visual decisions and removing repetitive upkeep
+
+## Hausbuch – booking system for a holiday house
+**Role:** Concept, design and development (for his family)  
+since 12/2026, in use  
+Link: https://simon.schnetzer.at/projects/hausbuch (case study; the app itself is private and has no public link)
+
+A booking system for the Altes Schnetzerhaus, the holiday house of Simon's family in Lech am Arlberg. It replaces an Excel sheet with bookings going back to 2006.
+
+- calendar of half a year at a glance; stays are entered by dragging across the days, double bookings are caught while dragging
+- invoices as PDF with a live preview, including tourist tax, VAT and partial payments
+- one search for customers, stays and invoices; statistics on income, occupancy and free gaps
+- designed around the daily work with bookings and adjusted after feedback from real use
+- changes can be undone; the phone has its own view, mainly for looking things up; an Excel copy is saved every night
+- the house's new website and a booking portal receive the booked dates automatically, without guest names
+- contains guest data, so it runs only on a private network (Tailscale); pictures on the portfolio show invented guests
+- tech: Python and SQLite without extra packages, plain HTML, CSS and JavaScript; Docker, Tailscale; automated tests with Playwright
+- shows replacing a grown spreadsheet with a simple tool for a real everyday user
 
 ## LSD – Lazy Student Dashboard
 **Role:** Frontend Developer and UX Designer  

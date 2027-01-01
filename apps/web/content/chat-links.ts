@@ -14,6 +14,7 @@ export const chatLinkTerms: { term: string; href: string }[] = [
   { term: "Playlist-Transfer", href: "/playlist-transfer/" },
   { term: "Altes Schnetzerhaus", href: "/projects/schnetzerhaus" },
   { term: "Schnetzerhaus", href: "/projects/schnetzerhaus" },
+  { term: "Hausbuch", href: "/projects/hausbuch" },
   // CV (this site)
   { term: "CV", href: "/simon-schnetzer-cv.pdf" },
   { term: "Lebenslauf", href: "/simon-schnetzer-cv.pdf" },
@@ -33,6 +34,7 @@ export const chatLinkTerms: { term: string; href: string }[] = [
   { term: "Caddy", href: "https://caddyserver.com" },
   { term: "nginx", href: "https://nginx.org" },
   { term: "SQLite", href: "https://sqlite.org" },
+  { term: "Tailscale", href: "https://tailscale.com" },
   { term: "Figma", href: "https://www.figma.com" },
   { term: "GitHub Actions", href: "https://github.com/features/actions" },
   { term: "Playwright", href: "https://playwright.dev" },

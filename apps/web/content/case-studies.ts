@@ -183,10 +183,10 @@ export const caseStudies: CaseStudy[] = [
     slug: "schnetzerhaus",
     title: "Altes Schnetzerhaus",
     logo: "schnetzerhaus",
-    updated: "2026-12-28",
+    updated: "2027-01-01",
     seoTitle: "Schnetzerhaus – holiday house website",
     description:
-      "Redesign by Simon Schnetzer for a holiday house in Lech am Arlberg: one calm page, a calendar of free dates and availability that is updated by e-mail.",
+      "Redesign by Simon Schnetzer for a holiday house in Lech am Arlberg: one calm page and a calendar of free dates that comes straight from the booking system.",
     role: "Concept, design and development",
     period: "Since 12/2026 · in progress",
     tagline: "A farmhouse from around 1790 gets a website that is easy to read and easy to look after.",
@@ -228,17 +228,70 @@ export const caseStudies: CaseStudy[] = [
         ]
       },
       {
-        heading: "Updating dates by e-mail",
+        heading: "Dates without extra work",
         items: [
-          "The owner sends an e-mail with the dates, and the calendar changes without anyone opening an admin page",
-          "Every e-mail gets a reply: applied, or a conflict with a link to the month in question",
-          "Only confirmed senders count, and an unclear line rejects the whole e-mail; the system never guesses",
-          "The same data feeds an iCal file for booking portals, without any guest names"
+          "The calendar takes its dates from Hausbuch, the booking system I built for the house, so nobody maintains them twice",
+          "Only booked and blocked periods reach the website, never a guest’s name",
+          "The same data feeds an iCal file for booking portals"
         ]
       }
     ],
     stack: ["HTML", "CSS", "JavaScript", "Python", "iCal", "Docker", "nginx", "Caddy", "Playwright"],
     schemaType: "CreativeWork"
+  },
+  {
+    slug: "hausbuch",
+    title: "Hausbuch",
+    logo: "hausbuch",
+    updated: "2027-01-01",
+    seoTitle: "Hausbuch – holiday house booking system",
+    description:
+      "Booking system by Simon Schnetzer for a family holiday house: calendar, customers, invoices and statistics in one place instead of an Excel sheet.",
+    role: "Concept, design and development",
+    period: "Since 12/2026 · in use",
+    tagline: "Twenty years of bookings move from an Excel sheet into a system that is easier to use than the sheet.",
+    image: { src: "/images/projects/hausbuch.jpg", alt: "Hausbuch on a computer: the winter season as a calendar with green booking bars, and the next stays below (invented guests)" },
+    mobile: [
+      { src: "/images/projects/mobile/hausbuch-1.jpg", alt: "Hausbuch on a phone: who is in the house now, who comes next and which weeks are free (invented guests)" },
+      { src: "/images/projects/mobile/hausbuch-2.jpg", alt: "The booking calendar on a phone with public holidays highlighted (invented guests)" },
+      { src: "/images/projects/mobile/hausbuch-3.jpg", alt: "The customer list on a phone with buttons to call or write (invented guests)" }
+    ],
+    links: [],
+    intro: [
+      "My family rents out the Alte Schnetzerhaus, a holiday house in Lech am Arlberg. Bookings lived in an Excel sheet that went back to 2006. Hausbuch replaces it and keeps customers, stays and invoices in one place.",
+      "It holds guest data, so it only runs on a private network and there is no public link. All guests and amounts in these pictures are invented."
+    ],
+    sections: [
+      {
+        heading: "What it does",
+        items: [
+          "Shows half a year at a glance; a new stay is entered by dragging across the days, and double bookings are caught while dragging",
+          "Creates invoices as PDF with a live preview, including tourist tax, VAT and partial payments",
+          "One search finds customers, stays and invoices, and jumps to the exact field that matched",
+          "Statistics on income, occupancy and free gaps, where a click on a figure leads to what is behind it"
+        ]
+      },
+      {
+        heading: "Made for everyday use",
+        items: [
+          "Designed around the daily work with bookings, and adjusted after feedback from real use",
+          "Changes can be undone, and deleting always asks first",
+          "The phone has its own view, mainly for looking things up: who is here, who comes next, what is still unpaid",
+          "An Excel copy is saved every night, so the data never depends on my software alone"
+        ]
+      },
+      {
+        heading: "Under the hood",
+        items: [
+          "Python and SQLite without extra packages, and an interface without a framework",
+          "The house’s new website and a booking portal receive the booked dates automatically, never a guest’s name",
+          "Invoice numbers stay without gaps, and a finished invoice never changes; a correction gets a new number",
+          "Automated tests cover the calculations and click through the interface; backups run daily"
+        ]
+      }
+    ],
+    stack: ["Python", "SQLite", "JavaScript", "HTML", "CSS", "Docker", "Tailscale", "Playwright"],
+    schemaType: "WebApplication"
   },
   {
     slug: "surebet",

@@ -118,6 +118,20 @@ export function ProjectLogo({ name }: { name: ProjectLogoName }) {
           </g>
         </svg>
       );
+    case "hausbuch":
+      return (
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#2c6b4c" />
+          {/* same mark as the Hausbuch app icon: a book with a gable and a lit window */}
+          <g transform="translate(11 11) scale(.66)" fill="none">
+            <path fill="#fff" d="M9 27 34 6l23 20v32H16a7 7 0 0 1-7-7z"/>
+            <path fill="#cfe5d7" d="M9 27l8-6.700V46h-1a7 7 0 0 0-7 5z"/>
+            <path fill="#2c6b4c" d="M16.500 49H53v5.500H16.500a2.750 2.750 0 0 1 0-5.500z"/>
+            <path fill="#ffcf5c" d="M27 25h18v17H27z"/>
+            <path stroke="#fff" strokeWidth="2.600" d="M36 25v17M27 33.500h18"/>
+          </g>
+        </svg>
+      );
     case "ai-client":
       return (
         <svg viewBox="0 0 48 48" aria-hidden="true">
