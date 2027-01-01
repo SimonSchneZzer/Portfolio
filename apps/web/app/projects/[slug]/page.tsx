@@ -78,7 +78,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
     <Shell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <article className="rd-project">
-        <TLink href="/#work" className="rd-back">← All work</TLink>
+        <TLink href="/#work" back className="rd-back">← All work</TLink>
 
         <header className="rd-project-head">
           <div className="rd-project-id">

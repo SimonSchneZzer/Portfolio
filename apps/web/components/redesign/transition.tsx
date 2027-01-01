@@ -10,6 +10,23 @@ import { useEffect, type ComponentProps, type MouseEvent } from "react";
 
 let finish: (() => void) | null = null;
 
+// "← All work" returns to where the visitor left the home page, like the browser's back button: no glide from the top.
+let homeY: number | null = null;
+let returning = false;
+
+/** Runs before the new page is shown, so it appears at the right place with its cards already visible. */
+function restoreHome() {
+  if (!returning) return;
+  returning = false;
+  const root = document.querySelector<HTMLElement>(".rd");
+  root?.classList.add("rd-still");
+  const work = document.getElementById("work");
+  const top = homeY ?? (work ? work.getBoundingClientRect().top + scrollY - 24 : 0);
+  scrollTo({ top, behavior: "instant" });
+  root?.querySelectorAll(".rd-reveal").forEach((el) => { if (el.getBoundingClientRect().top < innerHeight) el.classList.add("is-in"); });
+  requestAnimationFrame(() => requestAnimationFrame(() => root?.classList.remove("rd-still")));
+}
+
 type HashWindow = Window & { __rdHash?: string };
 
 /** Inline script (runs while the HTML is parsed): holds back the hash so the browser doesn't jump to it. */
@@ -33,6 +50,7 @@ function glideToHeldHash(delay: number) {
 export function RouteWatcher() {
   const pathname = usePathname();
   useEffect(() => {
+    restoreHome();
     const transitioning = finish !== null;
     finish?.();
     finish = null;
@@ -44,7 +62,8 @@ export function RouteWatcher() {
 
 type Doc = Document & { startViewTransition?: (cb: () => Promise<void>) => unknown };
 
-export function TLink({ href, onClick, ...rest }: ComponentProps<typeof Link> & { href: string }) {
+/** `back`: return to the last position on the home page (or to the projects if the visit started elsewhere). */
+export function TLink({ href, onClick, back = false, ...rest }: ComponentProps<typeof Link> & { href: string; back?: boolean }) {
   const router = useRouter();
   const pathname = usePathname();
 
@@ -63,17 +82,25 @@ export function TLink({ href, onClick, ...rest }: ComponentProps<typeof Link> & 
       history.pushState(null, "", target.hash);
       return;
     }
+    if (pathname === "/") homeY = scrollY;
+    const go = () => router.push(back || target.hash ? target.pathname + target.search : href, { scroll: !back });
+    if (back) returning = true;
+    if (back && (!doc.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+      e.preventDefault();
+      go();
+      return;
+    }
     if (!doc.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     e.preventDefault();
     // Link into a section of another page (e.g. /#ask): arrive at the top, then glide down instead of jumping
-    if (target.hash) (window as HashWindow).__rdHash = target.hash;
+    if (target.hash && !back) (window as HashWindow).__rdHash = target.hash;
     // Only the clicked project's screenshot and title travel to the new page
     e.currentTarget.querySelectorAll<HTMLElement>("[data-vt]").forEach((el) => { el.style.viewTransitionName = el.dataset.vt!; });
     doc.startViewTransition(
       () =>
         new Promise<void>((resolve) => {
           finish = resolve;
-          router.push(target.hash ? target.pathname + target.search : href, { scroll: true });
+          go();
           setTimeout(() => { if (finish === resolve) { finish = null; resolve(); } }, 1500); // never hang
         })
     );
