@@ -4,7 +4,7 @@ import { TLink } from "@/components/redesign/transition";
 
 // Imprint (§ 25 MedienG, small website) and privacy notice (GDPR Art. 13), also for /compass (Curriculum Compass)
 // /vorleser (download page + the app's anonymous weekly count, vorleser/zaehler.py), /surebet (odds study project) and
-// /playlist-transfer (Apple Music → Spotify, repo playlist-transfer: Spotify login, session only in server memory) and /schnetzerhaus (draft, counter + enquiry form via our own server, repo schnetzerhaus/anfrage), /schnetzerin (draft, counter only).
+// /playlist-transfer (Apple Music → Spotify, repo playlist-transfer: Spotify login, session only in server memory) and /schnetzerhaus (draft, counter + enquiry form via our own server, repo schnetzerhaus/anfrage), /schnetzerin (draft, counter only), /hausbuch (public demo, repo hausbuch/hausbuch/demo.py: own copy per visitor in memory, one cookie).
 // Keep this in sync with what the site really does: visit counter (components/visit-counter.tsx, GoatCounter on the
 // home server), access logs (Caddy, masked IPs), chat (apps/api, Cloudflare Workers AI) and localStorage (feedback rate limit).
 export const metadata: Metadata = {
@@ -202,6 +202,26 @@ export default function LegalPage() {
             enquiry came from the website, and compares it with earlier guests, so that the owner can see whether you
             have stayed before. To prevent abuse, your IP address is counted briefly in memory but not
             stored with the enquiry. It is all used only to answer and handle your enquiry. Legal basis: your request (Art. 6(1)(b) GDPR).
+          </p>
+
+          <h2>Hausbuch demo</h2>
+          <p>
+            The <a href="/hausbuch/">Hausbuch demo</a> shows a booking system with invented guests. So that you can try
+            it out undisturbed, my server creates your own copy, and a cookie with a random number links your browser to
+            it. The cookie is technically necessary, is not used for anything else and ends when you close the browser.
+            What you enter is kept only in the server&apos;s memory and is deleted after two hours without use, or
+            at once if you choose &ldquo;Neu beginnen&rdquo; (start over). Please do not enter real guest data. To prevent
+            abuse, your IP address is counted in memory for about an hour. The visit statistics described above also
+            count visits to this page. Legal basis: your request (Art. 6(1)(b) GDPR) and legitimate interest in
+            preventing abuse (Art. 6(1)(f) GDPR).
+          </p>
+          <p>
+            If you use &ldquo;Hausbuch anfragen&rdquo; (ask about Hausbuch) or &ldquo;Fehler melden&rdquo; (report a
+            problem), your message is sent through the form service Web3Forms to me as an e-mail, with your e-mail
+            address if you enter one and, unless you untick it, the technical details shown in the form (page address,
+            browser, language and window size). Your browser&apos;s local storage keeps only the times of the messages
+            you sent in the last hour. I use it only to answer you or to fix the problem. Legal basis: your request
+            (Art. 6(1)(b) GDPR).
           </p>
 
           <h2>Schnetzerin</h2>

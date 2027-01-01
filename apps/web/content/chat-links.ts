@@ -14,7 +14,7 @@ export const chatLinkTerms: { term: string; href: string }[] = [
   { term: "Playlist-Transfer", href: "/playlist-transfer/" },
   { term: "Altes Schnetzerhaus", href: "/projects/schnetzerhaus" },
   { term: "Schnetzerhaus", href: "/projects/schnetzerhaus" },
-  { term: "Hausbuch", href: "/projects/hausbuch" },
+  { term: "Hausbuch", href: "/hausbuch/" },
   // CV (this site)
   { term: "CV", href: "/simon-schnetzer-cv.pdf" },
   { term: "Lebenslauf", href: "/simon-schnetzer-cv.pdf" },

@@ -114,7 +114,8 @@ A redesign of the website of the Altes Schnetzerhaus, a self-catering holiday ho
 ## Hausbuch – booking system for a holiday house
 **Role:** Concept, design and development  
 since 12/2026, in use  
-Link: https://simon.schnetzer.at/projects/hausbuch (case study; the app itself is private and has no public link)
+Links: https://simon.schnetzer.at/hausbuch/ (public demo in German with invented guests), https://simon.schnetzer.at/projects/hausbuch (case study)  
+For sale on request: anyone who wants to use Hausbuch for their own holiday house can write to simon@schnetzer.at or use "Hausbuch anfragen" in the demo. There is no published price.
 
 A booking system for the Altes Schnetzerhaus, a holiday house in Lech am Arlberg. It replaces an Excel sheet with bookings going back to 2006.
 
@@ -124,7 +125,7 @@ A booking system for the Altes Schnetzerhaus, a holiday house in Lech am Arlberg
 - designed around the daily work with bookings and adjusted after feedback from real use
 - changes can be undone; the phone has its own view, mainly for looking things up; an Excel copy is saved every night
 - the house's new website and a booking portal receive the booked dates automatically, without guest names
-- contains guest data, so it runs only on a private network (Tailscale); pictures on the portfolio show invented guests
+- the real system contains guest data, so it runs only on a private network (Tailscale); the public demo is the same software with invented guests, each visitor gets a temporary copy
 - tech: Python and SQLite without extra packages, plain HTML, CSS and JavaScript; Docker, Tailscale; automated tests with Playwright
 - shows replacing a grown spreadsheet with a simple tool for a real everyday user
 

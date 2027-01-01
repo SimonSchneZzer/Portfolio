@@ -114,8 +114,9 @@ export const portfolioContent = {
       logo: "hausbuch",
       role: "Design and development",
       summary:
-        "A booking system for a holiday house in Lech: calendar, customers, invoices and statistics in one place instead of an Excel sheet. In daily use, only on a private network.",
-      ctaLabel: "Case study"
+        "A booking system for a holiday house in Lech: calendar, customers, invoices and statistics in one place instead of an Excel sheet. In daily use; there is a public demo, and you can ask about buying it.",
+      href: "https://simon.schnetzer.at/hausbuch/",
+      ctaLabel: "Open demo"
     },
     {
       title: "AI client projects at neke‑neke",

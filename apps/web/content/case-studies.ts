@@ -256,10 +256,13 @@ export const caseStudies: CaseStudy[] = [
       { src: "/images/projects/mobile/hausbuch-2.jpg", alt: "The booking calendar on a phone with public holidays highlighted (invented guests)" },
       { src: "/images/projects/mobile/hausbuch-3.jpg", alt: "The customer list on a phone with buttons to call or write (invented guests)" }
     ],
-    links: [],
+    links: [
+      { label: "Try the demo", href: "https://simon.schnetzer.at/hausbuch/", icon: "app" },
+      { label: "Ask about buying it", href: "mailto:simon@schnetzer.at?subject=Hausbuch", icon: "chat" }
+    ],
     intro: [
       "The Alte Schnetzerhaus is a holiday house in Lech am Arlberg. Its bookings lived in an Excel sheet that went back to 2006. Hausbuch replaces it and keeps customers, stays and invoices in one place.",
-      "It holds guest data, so it only runs on a private network and there is no public link. All guests and amounts in these pictures are invented."
+      "The real one holds guest data, so it only runs on a private network. The public demo is the same software with invented guests: everyone gets their own copy to try out, and it disappears afterwards. It is in German."
     ],
     sections: [
       {
@@ -287,6 +290,13 @@ export const caseStudies: CaseStudy[] = [
           "The house’s new website and a booking portal receive the booked dates automatically, never a guest’s name",
           "Invoice numbers stay without gaps, and a finished invoice never changes; a correction gets a new number",
           "Automated tests cover the calculations and click through the interface; backups run daily"
+        ]
+      },
+      {
+        heading: "Use it for your own house",
+        items: [
+          "Would you like to use Hausbuch for your own holiday house? It is for sale on request",
+          "Send me an email or use “Hausbuch anfragen” in the demo, and tell me briefly what you rent out"
         ]
       }
     ],
