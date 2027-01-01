@@ -8,6 +8,7 @@ import { site } from "@/content/site";
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: site.url, lastModified: site.updated, changeFrequency: "monthly", priority: 1 },
+    { url: `${site.url}/projects`, lastModified: site.updated, changeFrequency: "monthly", priority: 0.7 },
     // The apps on the same domain (served by their own containers, not by Next.js)
     { url: `${site.url}/compass/`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${site.url}/vorleser/`, changeFrequency: "monthly", priority: 0.9 },

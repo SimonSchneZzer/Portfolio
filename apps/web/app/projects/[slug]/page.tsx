@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ActionIcon, ArrowIcon, ProjectLogo } from "@/components/brand-icons";
 import { caseStudies, getCaseStudy } from "@/content/case-studies";
 import { site } from "@/content/site";
+import { Feed } from "@/components/redesign/feed";
 import { Shell } from "@/components/redesign/shell";
 import { TLink } from "@/components/redesign/transition";
 
@@ -71,7 +72,9 @@ export default async function ProjectPage({ params }: { params: Params }) {
       }
     ]
   };
-  const otherStudies = caseStudies.filter((other) => other.slug !== study.slug);
+  // The feed goes on with the next project and wraps around
+  const index = caseStudies.indexOf(study);
+  const otherStudies = [...caseStudies.slice(index + 1), ...caseStudies.slice(0, index)];
   const shot = (s: typeof study) => s.image.darkSrc ?? s.image.src;
 
   return (
@@ -166,23 +169,8 @@ export default async function ProjectPage({ params }: { params: Params }) {
         <TLink href="/#ask" className="rd-btn rd-btn-accent">Ask my AI →</TLink>
       </section>
 
-      <nav className="rd-section rd-more" aria-label="More projects">
-        <div className="rd-head rd-reveal"><h2>More projects</h2></div>
-        <div className="rd-grid">
-          {otherStudies.map((other, i) => (
-            <TLink key={other.slug} href={`/projects/${other.slug}`} className="rd-card rd-reveal" style={{ transitionDelay: `${i * 60}ms` }}>
-              <div className="rd-card-img">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={shot(other)} alt="" data-vt={`shot-${other.slug}`} />
-              </div>
-              <div className="rd-card-body">
-                <h3 data-vt={`title-${other.slug}`}>{other.title}</h3>
-                <p>{other.tagline}</p>
-              </div>
-            </TLink>
-          ))}
-        </div>
-      </nav>
+      <div className="rd-head rd-reveal"><h2>More projects</h2></div>
+      <Feed studies={otherStudies} heading="More projects" />
     </Shell>
   );
 }

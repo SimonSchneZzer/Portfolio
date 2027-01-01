@@ -65,6 +65,9 @@ export function Work() {
           </div>
         ) : null}
       </div>
+      <div className="rd-all rd-reveal">
+        <TLink href="/projects" className="rd-btn rd-btn-ghost">Show all projects →</TLink>
+      </div>
     </section>
   );
 }

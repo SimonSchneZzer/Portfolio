@@ -7,6 +7,7 @@ It intentionally excludes private or out-of-scope material such as politics, rel
 ## Links (public, may be shared in answers)
 - Portfolio: https://simon.schnetzer.at
 - CV (PDF, web version without private contact details): https://simon.schnetzer.at/simon-schnetzer-cv.pdf
+- All projects: https://simon.schnetzer.at/projects
 - Case studies: https://simon.schnetzer.at/projects/vorleser, https://simon.schnetzer.at/projects/progressa, https://simon.schnetzer.at/projects/curriculum-compass, https://simon.schnetzer.at/projects/surebet, https://simon.schnetzer.at/projects/playlist-transfer, https://simon.schnetzer.at/projects/schnetzerhaus, https://simon.schnetzer.at/projects/hausbuch, https://simon.schnetzer.at/projects/portfolio-chatbot
 - Apps: Vorleser https://simon.schnetzer.at/vorleser/, Curriculum Compass https://simon.schnetzer.at/compass/, Surebet https://simon.schnetzer.at/surebet/, Playlist Transfer https://simon.schnetzer.at/playlist-transfer/, Progressa https://app.progressa.team/
 - LinkedIn: https://www.linkedin.com/in/simonschnetzerat/ · GitHub: https://github.com/SimonSchneZzer
